@@ -1,0 +1,1991 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xurl}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Laughlin's One-Third Electron Charge and Anyon Braiding Proven Across Closed Surfaces},
+  pdfauthor={Dave Goel}
+}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\dd}{\mathrm d}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\rapid}{O(L^{-\infty})}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ch}{ch}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spec}{spec}
+\setlength{\emergencystretch}{2em}
+
+\title[Laughlin Fractional Charge and Anyon Braiding]{Laughlin's One-Third Electron Charge and Anyon Braiding Proven Across Closed Surfaces}
+\author{Dave Goel}
+\subjclass[2020]{Primary 81V70; Secondary 81Q10, 81Q70, 82B10}
+\keywords{fractional quantum Hall effect, Laughlin state, Haldane pseudopotential, spectral gap, topological order, anyon braiding, fractional charge, Berry curvature}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25442593}{First version: December 20, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We derive the fractional charge and exchange statistics of Laughlin quasiholes
+from a gapped continuum electron Hamiltonian on closed oriented surfaces of
+arbitrary fixed genus. We prove a uniform spectral gap (at least $1/25$ for the
+unpinned normalized pair interaction) for the full first Haldane
+pseudopotential in the fermionic lowest Landau level, together with a uniform
+positive gap for any fixed number of point pins along separated braids. At
+one-third filling, the $3^g$ ground states on a surface of genus $g$ are
+indistinguishable by bounded measurements in a macroscopic disk. The physical
+Berry connection gives the one-third Hall response at every flux and the
+irreducible projective finite Heisenberg algebra of flux insertions. Moving one
+pin into a disk removes one third of an electron in expectation. After
+calibration by single-pin motion, a counterclockwise exchange acts by
+$e^{i\pi/3}$ ($+60^\circ$) and a full winding by $e^{2\pi i/3}$
+($+120^\circ$), with errors decaying faster than every inverse power of the
+linear size for fixed separated paths. The proof combines a local transfer of a
+spherical positivity certificate, vector-bundle curvature identities, and a
+fixed-field comparison of states differing by one electron and three holes,
+requiring no screening assumption.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+\end{abstract}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_laughlin-charge-anyon-braiding-closed-surfaces/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-20, 07:36 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25442593}{doi:10.5281/zenodo.25442593} (latest version at \href{https://doi.org/10.5281/zenodo.25442592}{doi:10.5281/zenodo.25442592}); GitHub (tag \texttt{v1}): \allowbreak\url{https://github.com/david44hello/paper_laughlin-charge-anyon-braiding-closed-surfaces/tree/v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[3]{Polished version of paper forthcoming.}
+
+\section{Introduction}
+
+Laughlin \cite{Laughlin1983} proposed the one-third fractional quantum Hall
+wave function and its quasiholes of fractional charge $e/3$, Haldane
+\cite{Haldane1983} formulated the spherical geometry and short-range pair
+pseudopotentials, and Arovas, Schrieffer, and Wilczek \cite{ASW1984} related
+adiabatic transport phases to fractional exchange statistics. Consider two
+experiments with a hole in an electron liquid. In both, move the hole around
+the same small loop on the surface. In the second, place another hole inside
+the loop. The phase difference is a way to measure the statistics of the holes.
+In the Laughlin model at filling one third, we find one third of a turn
+($+120^\circ$). A single positive exchange gives one sixth of a turn
+($+60^\circ$) after the one-particle phases have been removed. There are two
+reasons to do the calculation for the Hamiltonian. The path must be protected
+by a spectral gap, and the phase depends on the metric on the space of wave
+functions. On a surface with handles this space has dimension greater than one,
+so transport could also mix the states.
+
+Our results concern a smooth closed oriented surface dilated by a factor $L$,
+with the magnetic length held fixed. The genus $g$ and number $k$ of quasiholes
+are fixed. The flux in magnetic quanta is $Q=L^2=3(N+g-1)+k$, where $N$ is the
+number of electrons. We impose a zero at each pin and penalize relative order
+one at electron coincidences. Section~\ref{sec:model} specifies the metric,
+the normalization of the energy, and the finite pin penalties.
+
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=3pt]
+\item Theorems~\ref{thm:gap} and \ref{thm:pins} give positive gaps uniform
+in particle number and flat twists. These are lower bounds on the positive
+spectrum. In a sector without zero modes the bound controls the lowest energy
+and says nothing about the spacing above it. For the unpinned interaction the
+lower bound is $1/25$ at sufficiently large degree. A penalty for the span of
+pin evaluations admits a gapped continuation across pin collisions using
+derivatives. This continuation computes the exchange sign even though the
+physical braid stays separated.
+\item The ground rank at the indicated filling is $3^g$.
+Proposition~\ref{prop:protection} gives scalar compression for all bounded
+measurements in a fixed reference disk with an exterior collar.
+Proposition~\ref{prop:response} gives the curvature and flux commutators of
+this protected space. In units $e^2/h$, the Hall coefficient has magnitude
+$1/3$ at each flux, using the normalized Berry curvature for a symplectic pair
+of period-one fluxes. In genus zero there are no handle fluxes.
+\item Theorem~\ref{thm:braiding} gives the physical ground-space transport of
+every fixed disk braid, and Corollary~\ref{cor:charge} measures the localized
+deficit by moving a pin across the boundary of a disk. For transport we divide
+by the phase calibrated with the other pins outside the disk, at the same
+$N,Q,k$. This includes any smooth one-body geometric contribution. The
+estimates concern Berry transport in the adiabatic limit. No uniform finite
+driving time is asserted.
+\end{enumerate}
+
+All errors in these transport, protection, and charge statements are
+$O(L^{-m})$ for every $m$, at fixed positive reference separations where
+required. We allow each fixed smooth geometry, including a torus with both
+periods tending to infinity. The constants can depend on a compact smooth
+family of reference metrics. We do not take a degenerating surface limit,
+introduce random potentials, or replace the interaction by the Coulomb
+potential.
+
+\paragraph{Prior results and method.}
+The spherical and planar gap proof of OpenAI \cite{gap} supplies the positive
+squares strategy and the finite arithmetic certificate (seven rows and
+equations (21), (28), (38), and (39)) used in Section~\ref{sec:certificate}.
+Independent prior work already establishes uniform spectral gaps for the
+unpinned interaction on large flat tori: Xiang-Jian Hou \cite{HouTorus}
+periodizes the finite Fock-space certificate, handles the connected three-body
+term and dependent four-body images, and obtains a large-period flat-torus gap
+uniform in flat twists; Jinfu Gu \cite{GuTorus} proves a uniform Laughlin gap
+on large rectangular tori and infinite cylinders. For related spectral gap
+bounds on the sphere, see Gao \cite{GaoSphere} and Scheer and Khalaf
+\cite{ScheerKhalaf}. We make no claim of a first gap on large flat tori or of
+an optimal numerical constant, and no proof below depends on those preprints;
+our focus is on arbitrary smooth closed oriented surfaces of fixed genus,
+arbitrary fixed pin counts, and physical ground-state protection, fractional
+charge, and braiding.
+
+On a curved surface without rotational symmetry we work with local jets before
+lifting the comparison to all particle sectors. This preserves exact relations
+between four-body vectors even when they are linearly dependent. Pinning is
+then handled by controlling the determinant of a change of metric after
+division by the prescribed zeros. The thin-torus theorem of Lemm,
+Nachtergaele, Schraven, Warzel, and Young \cite{thin} studies a different
+geometric regime from enlarging both periods of a torus at fixed aspect ratio.
+A separate study \cite{GoelDisordered} treats the one-third Laughlin phase in
+the disordered continuum plane; here we work with the clean projected
+interaction on closed surfaces without edges. Peng \cite{PengSphere} proved a
+gap, fractional charge, and the limiting exchange angle for two point pins on a
+round sphere. The extension here allows arbitrary fixed genus and pin number,
+and extracts the statistical part of a macroscopic braid using a common local
+single-pin calibration that removes smooth curvature phases as well as magnetic
+area.
+
+The bundle calculations of Klevtsov--Zvonkine \cite{KZbundle} and
+Dupont--Klevtsov \cite{DKpins} determine the ground-space ranks and
+characteristic classes. Eum \cite[Theorem 4.1]{Eum} obtained asymptotic
+projective flatness for the physical flux metric without mobile pins. Our
+argument combines these topological inputs with locality of spectral flow
+\cite{BMNSflow} to control the physical connection point by point, including
+pins, without assuming a screening law. In higher genus the first two Chern
+characters fix the variance of the curvature. On the torus we start instead
+with small magnetic translations. Moving all flux representatives off a
+measurement disk makes protection quantitative. Finally, the contraction of a
+single electron inserts three coincident holes at unchanged magnetic flux. The
+change in an integrated real curvature is one unit before exponentiation;
+locality divides that unit among three collisions, and a half-disk argument
+filled through coincidence fixes the $+60^\circ$ sign of a single exchange.
+
+
+\section{The first pseudopotential on a surface}\label{sec:model}
+
+Let $X$ be a connected closed oriented Riemannian surface of genus $g$ and area
+$2\pi$, with its induced complex structure. Multiply the metric by $L^2=Q$,
+a positive integer, and denote physical area by $\dd A$ and physical
+distance by $d$. Put $\dd\mu=\dd A/(2\pi)$. We allow the reference metric
+to vary in a compact smooth family. A magnetic line bundle $\mathcal L$
+has unitary curvature $-i\,\dd A$. Its holomorphic structure is the
+$(0,1)$ part of its connection. Flat unitary twists are always allowed.
+Write $K_X$ for the canonical line and use the Hermitian convention in which
+$|\dd z|=1$ at a point where the metric is $2|\dd z|^2$. Put
+\[
+ U=H^0(X,\mathcal L),\qquad
+ V=H^0(X,\mathcal L^{\,2}\otimes K_X).
+\]
+The measures in the two inner products are $\dd\mu$ and $2\dd\mu$,
+respectively. We take inner products linear in the second argument.
+Define
+\[
+ T:\bigwedge\nolimits^2 U\longrightarrow V,\qquad
+ (f e)\wedge(h e)\longmapsto (f\,\dd h-h\,\dd f)e^2
+\]
+in a local holomorphic frame $e$. The frame derivatives cancel. This is
+the first normal jet on the diagonal, normalized so the planar pair
+operator is an orthogonal projector. The exterior product of distinct
+orthonormal vectors has norm one.
+
+On the fermionic Fock space of $U$ let $a(u)$ be contraction by $u$,
+antilinear in $u$, and put
+$b(u_1\wedge\cdots\wedge u_j)=a(u_j)\cdots a(u_1)$.
+Thus $b(w)^*$ acts by exterior multiplication by $w$.
+Denote the positive linear lift of a $j$-body operator by
+$\mathsf L_j(|w\rangle\langle v|)=b(w)^* b(v)$.
+Our Hamiltonian and its pinned version are
+\begin{equation}\label{eq:model}
+ H=\mathsf L_2(T^*T),\qquad
+ H_D=H+\dd\Gamma(\Pi_D),\qquad
+ \Pi_D=\operatorname{proj}_{U\ominus H^0(X,\mathcal L(-D))}.
+\end{equation}
+Here $\dd\Gamma=\mathsf L_1$, and $D$ is an effective divisor of degree
+$k$, which stays fixed as $Q$ grows. For distinct points this pin space is
+spanned by their evaluation vectors. A point of multiplicity $m$ imposes
+the first $m$ Taylor conditions, starting with the value.
+For $Q-k>2g-2$, Serre duality gives $H^1(X,\mathcal L(-D))=0$,
+so restriction to the length-$k$ divisor is onto. Remainders modulo
+the local monic polynomials defining the moving divisor give smooth
+coordinates for this restriction even at multiple roots, by the
+Cauchy integral formula. Thus the span projection gives a smooth
+continuation through collisions at the large degrees used here. For well
+separated points it can be replaced by the sum of individual normalized
+occupations, as shown below. We do not continue that sum through collisions.
+
+We use the notation $\rapid$ for a bound $C_m L^{-m}$ for every $m$.
+All estimates for a fixed number of pins allow arbitrary flat twists.
+
+\subsection{Local coordinates and the planar model}
+
+For the proof of the gap we also allow sequences of smooth positive
+bundle metrics whose curvature is $-i b_L\,\dd A$, where $b_L\to1$
+uniformly with all physical derivatives. In this auxiliary setting the
+degree need not equal $L^2$. All limits below hold along every such
+sequence. The measures and cotangent metric are still those of $X$.
+
+Use rescaled holomorphic coordinates centered at $x$, with
+$\dd\mu=(1+o(1))\,\dd^2z/\pi$ on fixed disks, equal at the origin.
+In a holomorphic frame with $|e|^2=\exp(-\phi)$ take
+$\phi(0)=0$ and suppress the pure holomorphic and antiholomorphic
+Taylor terms to any fixed required order. Then
+$\phi\to |z|^2$ on bounded sets with all the required derivatives.
+One precise choice uses a local solution of the Poisson equation for
+$\phi$ on disks of slowly growing radius, removing the harmonic part by
+changing frame. Indeed, choose radii tending to infinity slowly enough
+that the curvature density differs from the planar one by $o(1)$
+even after multiplication by the radius squared. Solve for the
+difference from $|z|^2$ with zero boundary data, use the maximum principle
+and interior estimates, and subtract the indicated finite Taylor terms.
+Coordinates can be taken from finitely many reference charts, translated,
+rotated and rescaled. On bounded physical sets the changes of centered
+coordinates tend, with derivatives, to rigid motions. Changes of
+normalized frames tend up to constant phases to the corresponding
+magnetic translations. This follows from their log moduli and the
+Cauchy--Riemann equations. Measurable choices of these data suffice.
+
+Write $u_j(x)\in U$, $v_p(x)\in V$ for the representing vectors of
+\[
+ f e\longmapsto \sqrt{j!}\,[z^j] f,\qquad
+ h e^2\dd z\longmapsto \sqrt{p!/2^p}\,[z^p]h.
+\]
+In particular $u_0$ and $v_0$ give exact resolutions of the identity
+with measures $\dd\mu$ and $2\dd\mu$. The identity
+\begin{equation}\label{eq:exactjets}
+ T^* v_p(x)=
+ \sum_{\substack{i<j\\ i+j=p+1}}
+ (j-i)\sqrt{\frac{p!}{2^p i!j!}}\ u_i(x)\wedge u_j(x)
+\end{equation}
+holds \emph{exactly}, including on a curved surface. We write
+$B_p(x)=b(T^*v_p(x))$. In particular
+\begin{equation}\label{eq:energy}
+ \langle\psi,H\psi\rangle=2\int_X\|B_0(x)\psi\|^2\,\dd\mu(x).
+\end{equation}
+
+\begin{lemma}\label{lem:bergman}
+The Bergman projectors $B$ onto $U$ and $B_V$ onto $V$, in unitary
+frames and relative to their respective measures, have kernels bounded
+with any fixed number of physical covariant derivatives by
+$C_m(1+d(x,y))^{-m}$ for all $m$.
+In the holomorphic coordinates above the kernels converge on bounded
+sets with derivatives to the reproducing kernels $\exp(z\bar w)$
+and $\exp(2z\bar w)$, using the corresponding Gaussian weights.
+In particular each fixed list of jets at a point is asymptotically
+orthonormal within its space, uniformly in the point.
+\end{lemma}
+
+\begin{proof}
+Here are details to make the uniformity in the auxiliary metrics explicit.
+The integrated Bochner--Kodaira identity on bundle-valued $(0,1)$-forms
+gives $\|\bar\partial^* u\|^2\ge c\|u\|^2$ with $c>0$ independent of
+the surface in the sequence for all sufficiently large $L$. Indeed,
+identify these forms with $(1,1)$-forms with the additional factor
+$K_X^{-1}$. The curvature of the twisting line in that identity is at
+least a positive constant times physical area, since the contribution of
+$K_X^{\pm1}$ is $O(L^{-2})$. Thus
+$D=\sqrt 2(\bar\partial+\bar\partial^*)$ has a uniform gap about zero
+apart from its kernel, by equality of the positive singular spectra.
+Its kernel is precisely the holomorphic space in degree zero.
+Take an even smooth function supported inside that gap and equal to
+one at zero. The Fourier formula for this function of $D$ gives
+operator norm decay faster than any power between separated sets:
+the propagator has bounded speed since the symbol of $D$ is bounded
+on unit covectors (equivalently, use the energy inequality with a moving
+Lipschitz cutoff), and the Fourier transform has rapidly decreasing tails.
+Bounded evaluation of each jet on a unit disk follows by the Cauchy
+estimate in the frames above. Represent these evaluations on local
+holomorphic sections by bounded $L^2$ test sections supported on the
+disk. Pairing two such sections against the projector proves the
+pointwise bounds, also for derivatives.
+
+For the scaling limit, functions of bounded global norm form a normal
+family in the frames above. Every local limit has planar norm bounded
+by the liminf of those norms, by exhaustion. Conversely a fixed planar
+polynomial times a cutoff at radius $R$ can be projected to the
+holomorphic space with $L^2$ error bounded by a constant times its
+$\bar\partial$ norm. This follows from the same spectral gap. For fixed
+$R$ the latter norm tends to its Gaussian counterpart, which tends
+to zero as $R\to\infty$. The correction is holomorphic on the inner
+disk, so its jets there are controlled by the norm error. Since
+polynomials are dense in the planar space, the squared norms of all
+finite linear combinations of evaluations converge, by testing in both
+directions. Polarization and the Cauchy estimates give the claimed kernel
+convergence. This argument applies along every sequence of centers and
+twists.
+\end{proof}
+
+\section{Transferring a local inequality}\label{sec:transfer}
+
+We prove the following in this and the next section, including the auxiliary
+metrics just described.
+\begin{theorem}\label{thm:gap}
+On the entire fermionic Fock space, for all sufficiently large $L$,
+\[
+                        H^2\ \ge\ \tfrac1{25}H .
+\]
+For the original field the threshold is uniform over the indicated
+metrics and twists. For the auxiliary metrics the bound is eventual
+along each sequence with $b_L\to1$ as above.
+\end{theorem}
+The input from \cite{gap} is a finite list of inequalities for planar
+coefficients. The main issue in using them on a surface is the meaning
+of approximation. Even a tiny absolute error on the two-, three- or
+four-particle sector can become large after lifting to the full Fock
+space. We estimate errors with a distinguished interacting pair on
+each side. We also keep exact the relations between wedged vectors
+in the finite positivity test.
+
+Put $J_2=-T^*$, $G=J_2^*J_2$ on $V$, and define
+\[
+ W_s:V\otimes\bigwedge\nolimits^{s-2}U\to\bigwedge\nolimits^s U,
+ \qquad W_s(v\otimes w)=J_2v\wedge w,\quad s=2,3,4 .
+\]
+The sign agrees with \cite[eq.~(9)]{gap}.
+For an operator $D$ on the source of $W_s$ set
+$\mathcal E_s(D)=\mathsf L_s(W_s D W_s^*)$.
+We use the abbreviations
+\[
+ C_3=W_3^*W_3-G\otimes 1,\qquad
+ W_{22}=W_4(1\otimes J_2).
+\]
+Normal ordering gives
+\begin{equation}\label{eq:square}
+ H^2=\mathcal E_2(G)+\mathcal E_3(C_3)+
+                \mathsf L_4(W_{22}W_{22}^*).
+\end{equation}
+Indeed the term with no contraction is the sum over ordered pairs
+of rows of the square of their joint annihilation. On two particles
+the square is $J_2 G J_2^*$, while on three particles $H=W_3 W_3^*$.
+Subtract the lifted two-body square there to obtain the middle term.
+This is the normal ordering of \cite[Lemma~2.1]{gap} with the Gram
+factor retained.
+
+\subsection{A norm that controls the lift}
+Use the identity resolutions of Lemma~\ref{lem:bergman} in each tensor
+slot, extending an exterior operator by zero on the orthogonal complement
+in the ordinary tensor product. A kernel is then evaluated between
+tensor products of point evaluation vectors. One slot of type $V$ is
+distinguished on both sides. For either of the two distinguished
+variables, take the supremum in that variable of the integral of
+the absolute kernel over \emph{all} other variables, including the other
+distinguished variable. Write $\mathfrak n(D)$ for the larger number.
+Measures here and below include the factor two for each $V$ slot.
+All absolute values of kernels are taken in unit frames.
+
+\begin{lemma}\label{lem:lift}
+For $2\le s\le4$ and every $\psi$,
+\[
+ |\langle\psi,\mathcal E_s(D)\psi\rangle|
+ \le C_s\mathfrak n(D)\,\langle\psi,H\psi\rangle
+\]
+with constants independent of the sector and the volume.
+\end{lemma}
+\begin{proof}
+Insert the resolutions on both sides of $D$. The annihilator associated
+with an input vector at $(x,y_1,\ldots,y_{s-2})$ is, up to a fixed factor
+and sign, $a(u_0(y_{s-2}))\cdots a(u_0(y_1))B_0(x)$.
+The extra factors have uniformly bounded norms by the fermionic
+relations and Lemma~\ref{lem:bergman}. Bound the product of the two
+remaining norms by half the sum of their squares and use
+\eqref{eq:energy}.
+\end{proof}
+
+Call a family of such kernels localized if for every $m$ it is bounded
+by $C_m(1+\operatorname{diam})^{-m}$, using the diameter of the union
+of \emph{all} arguments. This definition also applies to kernels
+between different tensor products. A localized kernel converging to zero
+on every fixed rescaled ball uniformly in its center has
+$\mathfrak n=o(1)$: physical balls of radius $r$ have volume at most
+$C(1+r)^2$, so a common integrable tail is available. Its ordinary
+operator norm tends to zero as well by the Schur test. Composition
+along at least one shared variable preserves localization, provided the
+factors together connect all arguments. Indeed the diameter is bounded
+by the sum of the diameters along the connecting chain, and one can
+reserve a summable power for each integration. The same observation
+and dominated convergence give the local limit of such compositions.
+
+Our applications use two kinds of localized kernels.
+\begin{enumerate}[label=(\alph*)]
+\item Rank-one tensors made from finitely many jets at a common $x$,
+integrated in $x$, are localized by Lemma~\ref{lem:bergman}. Their
+limits are obtained by integrating the translated planar jets.
+In each integrand the two vectors have the same total rotation weight
+and bundle phase, counting a $V$ slot as two charges with one
+cotangent factor. Thus the limiting kernels are independent of
+arbitrary choices of phase and tangent direction at the centers.
+The convergence follows first on bounded configurations by the
+coordinate transitions described above and then by the uniform tails.
+\item The map $J_2$ is localized: its value on $v_0(x)$ is
+$-u_0(x)\wedge u_1(x)$. In particular $G$ is localized. In $C_3$
+the disconnected contraction cancels. More explicitly the two terms
+left are the compressions of minus the swaps of the spectator with
+the first and with the second member of the pair, using the isometric
+inclusion of wedges into tensors. Each contains a kernel factor joining
+the two pair centers and one joining each spectator to the opposite
+center. These terms are localized, with their planar limits. The same
+argument works when a $V$ slot is replaced on both sides of an
+already localized kernel by $J_2$ and $J_2^*$.
+\end{enumerate}
+
+\subsection{Planar averaging}
+In the plane a slot of charge $m=1,2$ is the holomorphic Gaussian
+space for $m e^{-m|z|^2}\dd^2 z/\pi$. Its normalized monomials in
+$Z=\sqrt m\,z$ are $Z^j/\sqrt{j!}$. Formula~\eqref{eq:exactjets}
+identifies $J_2$ with the injection obtained by placing the relative
+coordinate of a pair in oscillator level one. Indeed in normalized
+electron variables $Z_1,Z_2$ its image of level $p$ is
+\[
+ \frac{Z_1-Z_2}{\sqrt2}
+ \frac{((Z_1+Z_2)/\sqrt2)^p}{\sqrt{p!}} .
+\]
+Thus $G$ has planar limit the identity. On the surface
+\begin{equation}\label{eq:frames}
+ \|G-1\|=o(1),\qquad
+ \left\|2\int |v_p(x)\rangle\langle v_p(x)|\,\dd\mu(x)-1\right\|=o(1)
+\end{equation}
+for each fixed $p$. To see the second assertion, and its version for
+several slots, make the following observation.
+
+For charges $m_j$ of sum $m$, take the center oscillator coordinate
+$\sum_j\sqrt{m_j/m}\,Z_j$ and orthogonal relative coordinates.
+In these coordinates a simultaneous magnetic translation by $x$
+is the displacement by $\sqrt m\,x$ in the center oscillator alone.
+Averaging a rank-one matrix of finite oscillator vectors with measure
+$m\,\dd^2x/\pi$ gives the identity on the center times the partial
+trace over the center. In fact, for the one-mode displacement
+$D_a f(Z)=e^{Z\bar a-|a|^2/2} f(Z-a)$ the integral
+of $D_a |i\rangle\langle j|D_a^*$ commutes with displacements.
+Its boundedness follows from the Schur test on the coherent kernels
+(polynomials times Gaussians), and its vacuum entry is $\delta_{ij}$
+by Gaussian integration. Irreducibility follows, for example, by
+commuting with the two infinitesimal generators on smooth vectors:
+their annihilation combination has kernel the vacuum line, whose
+translates span. This proves the observation. All identities involving
+these infinite integrals may equivalently be tested between coherent
+vectors. The localized-kernel argument now proves \eqref{eq:frames}.
+Consequently
+\begin{equation}\label{eq:jetenergy}
+ 2\int\|B_p(x)\psi\|^2\,\dd\mu(x)
+       \le (1+o(1))\langle\psi,H\psi\rangle
+\end{equation}
+by positivity of the lift, with the analogous lower bound.
+
+We use the following relative-coordinate vectors. The notation
+``at $x$'' means that normalized monomials are replaced by $v_p(x)$
+or $u_j(x)$ in the respective slots, linearly, with the usual normalized
+antisymmetrization for exterior slots. This is a linear substitution,
+not an orthonormalization.
+\begin{itemize}
+\item In $V\otimes U$ let $\xi_z$ have center in the vacuum and
+relative monomial of degree $z$ in
+$(Z_1-\sqrt2 Z_2)/\sqrt3$. Define
+\[
+ R_z=3\int|\xi_z(x)\rangle\langle\xi_z(x)|\,\dd\mu(x).
+\]
+\item In $V\otimes\bigwedge^2 U$ take first the relative coordinate
+of the two electrons $(Z_2-Z_3)/\sqrt2$ at odd level $r$.
+Couple the two charge-two centers by using
+$(Z_1-(Z_2+Z_3)/\sqrt2)/\sqrt2$ at level $D-r$.
+The center is in the vacuum. Denote this vector by $w_{Dr}$,
+where $1\le r\le D$ is odd. For a matrix $M$ on these $r$ indices put
+\[
+ R_D[M]=4\int\sum_{r,s} M_{rs}
+       |w_{Dr}(x)\rangle\langle w_{Ds}(x)|\,\dd\mu(x).
+\]
+Here the square brackets distinguish this four-particle notation.
+For $r=1$ one has exactly $w_{D1}(x)=(1\otimes J_2)\zeta_D(x)$,
+where $\zeta_D$ in $V\otimes V$ has relative level $D-1$ and
+center vacuum. This follows from \eqref{eq:exactjets}.
+\end{itemize}
+
+In the plane these integrals give the indicated relative blocks tensored
+with the center identity. In particular
+$4\sum_{D=1}^{23}\int|\zeta_D(x)\rangle\langle\zeta_D(x)|\,\dd\mu(x)$
+on the surface defines a positive operator $A$ whose planar limit is a
+projection. Localization of $A^2-A$ gives $\|A^2-A\|=o(1)$ and
+$A\le (1+o(1))1$. Thus, with $\chi_{rs}=\delta_{r1}\delta_{s1}$,
+\begin{equation}\label{eq:fourlower}
+ \mathsf L_4(W_{22}W_{22}^*)\ge
+ (1-o(1))\sum_{D=1}^{23}\mathcal E_4(R_D[\chi]).
+\end{equation}
+The right-hand sum without the prefactor is bounded by a constant
+times $H$ by Lemma~\ref{lem:lift}. This step avoids ever estimating
+an error on two independently moving pairs by a volume-dependent bound.
+
+\subsection{The three-body tail}
+The planar kernel of $C_3$ is
+\begin{equation}\label{eq:planarC}
+ \sum_{z\ge0} q_z R_z,\qquad q_z=(3z-1)(-1/2)^z .
+\end{equation}
+Indeed the compression of the swap of the last two electrons fixes
+the center and acts on the two relative coordinates by an orthogonal
+reflection with diagonal entries $1/2,-1/2$ and off-diagonal entries
+of modulus $\sqrt3/2$. Its diagonal entry on levels $(1,z)$ is
+$\frac12(-1/2)^z+\frac{3z}{4}(-1/2)^{z-1}$, with the second term
+absent at $z=0$. Multiply by $-2$ for the two swaps. The sectors
+$z=0,1,3$ disappear after $W_3$ even in the surface jet formula:
+the planar relative alternating polynomial would be divisible by
+the three-variable Vandermonde of degree three, with a symmetric
+translation-invariant quotient of degree $z-2$. There is none of
+degree $-2,-1,1$. The same finite wedge relations hold under the
+linear jet substitution by \eqref{eq:exactjets}.
+
+The expansion \eqref{eq:planarC} converges in the kernel norm
+$\mathfrak n$. Indeed the absolute overlap of a translated oscillator
+of level $p$ with a point evaluation is
+$e^{-|a|^2/2}|a|^p/\sqrt{p!}$ for scaled displacement $a$.
+Its integral is at most $C(p+1)$ by Cauchy--Schwarz with weight
+$(1+|a|^2)^{-2}$ and the Gaussian second and fourth moments.
+Expand $\xi_z$ in $z+1$ products with coefficients bounded by one.
+Integrate first the three free variables, then the center against
+the remaining overlap. This bounds $\mathfrak n(R_z)$ by a fixed
+polynomial in $z$. For each fixed cutoff $J$ the surface kernel of
+$C_3-\sum_{z=0}^J q_z R_z$ is localized, with limit the planar
+remainder. Truncating physical distances and using uniform convergence
+on bounded sets bounds the limsup of its kernel norm by that of the
+planar remainder. We can therefore first take $L\to\infty$ and then
+$J\to\infty$ in this estimate.
+
+For fixed $z$, the squared norm of the annihilator for $W_3\xi_z(x)$
+on $\psi$ is at most $(1+o(1))\sum_{p=0}^z\|B_p(x)\psi\|^2$
+by Cauchy--Schwarz on the unit coefficient vector and the norm of each
+spectator annihilator. Keeping the negative terms above level 15 and
+using \eqref{eq:jetenergy} gives the form bound
+\begin{equation}\label{eq:threetail}
+ \mathcal E_3(C_3)\ge \sum_{z=0}^{15}q_z\mathcal E_3(R_z)
+      -\left(\tfrac{61}{4096}+o(1)\right)H .
+\end{equation}
+Here $\tfrac32\sum_{z\ge17,\ z\ {\rm odd}}(z+1)(3z-1)2^{-z}=61/4096$.
+The two successive limits above suffice for the $o(1)$, by taking
+the limsup of the loss divided by the energy over all positive-energy
+vectors. On zero-energy vectors all terms vanish.
+
+\section{Positive squares on a curved surface}\label{sec:certificate}
+
+We specify exactly which arithmetic statements of \cite{gap} we use.
+Use the seven integer rows of its Appendix A.1. In a row with entries
+$t,\ell,a_{pj}$, suppressing the row index $\rho$, take exactly
+the oscillator normalization of \cite[eq.~(39)]{gap}:
+\[
+ \lambda=\frac{\ell}{10^7},\qquad
+ \alpha_{pj}=\frac{a_{pj}}{10^7}
+       \sqrt{\frac{2^{p-t}\,t!\,(p+j-t)!}{p!\,j!}} .
+\]
+Here $0\le p\le7$, $0\le j\le8$, $0\le p+j-t\le8$, with omitted
+entries zero. For example $\alpha_{1,5}=751659\sqrt{12}/10^7$ in the
+first row. The coefficients need not be rational.
+For each row form
+\[
+ F_\rho(x)=\lambda_\rho B_{t_\rho}(x)+
+ \sum_{p,j}\alpha^\rho_{pj}
+   a(u_{p+j-t_\rho}(x))^* a(u_j(x)) B_p(x).
+\]
+The common sign change from using $T^*$ instead of $J_2$ has no effect
+on a square. Put $\mathcal K=2\int\sum_\rho F_\rho^* F_\rho\,\dd\mu$.
+We order this positive operator by the number of annihilations.
+
+Suppress $x,\rho$ and write $c_j=a(u_j)$,
+$i=p+j-t$, $l=q+h-t$, $O_{pjl}=c_l c_j B_p$.
+The two-, three- and four-body terms from a single square are respectively
+\begin{align}
+ &\lambda^2 B_t^* B_t,\nonumber\\
+ &\sum_{pj}\lambda\alpha_{pj}
+      \big((c_i B_t)^* c_j B_p+(c_j B_p)^* c_i B_t\big)
+     +\sum_{pj,qh}\alpha_{pj}\alpha_{qh}
+       \langle u_i,u_l\rangle(c_j B_p)^* c_h B_q,
+       \label{eq:rows}\\
+ &-\sum_{pj,qh}\alpha_{pj}\alpha_{qh} O_{pjl}^*O_{qhi}.
+       \nonumber
+\end{align}
+Only the middle contraction uses orthogonality. Replacing its inner
+product by $\delta_{il}$ costs $o(1)H$ in form sense after integration,
+by Lemma~\ref{lem:bergman}, Cauchy--Schwarz and \eqref{eq:jetenergy}.
+
+To define the finite matrices, read the last two lines as matrices
+on $V\otimes U$ and $V\otimes\bigwedge^2 U$ in the planar model
+\emph{before} wedging: $c_j B_p$ uses the vector $v_p\otimes u_j$,
+and $O_{pjl}$ uses $v_p\otimes(u_j\wedge u_l)$, up to the same sign.
+Use the Kronecker delta in the middle line and sum over rows.
+Take the partial trace over the center oscillator. In the three-body
+case the result is diagonal in the relative level, with entries $e_z$
+for $0\le z\le15$. In the four-body case it consists of matrices $E_D$
+on the $r$ indices of $w_{Dr}$ for $1\le D\le23$. Indeed the two
+indices in a matrix entry have equal total degree, $p+j=q+h$ for
+the contraction and $p+j+l=q+h+i$ for the last line, and tracing
+keeps equal center powers. The relative axes in
+Section~\ref{sec:transfer} use exactly the changes of variables
+of \cite[eqs.~(13), (20), (23), (25)]{gap}: the relative axes are
+$uX-\sqrt{1-u^2}Y$ with $u=1/\sqrt3$ in the first case
+and $u=1/\sqrt2$ at each of the two steps in the second.
+Passing from an ordered antisymmetric tensor to the wedge basis
+accounts for the $\sqrt2$ in its equation (23).
+
+Let $\mathcal W_D$ have columns $W_4w_{Dr}$ in the planar model
+at the origin. The finite arithmetic input is
+\begin{align}
+ \eta&=\sum_\rho\lambda_\rho^2=93527408868499/10^{14},
+ \qquad \epsilon_0=3/10^6,\nonumber\\
+ e_z&\le\tfrac32 q_z\quad(0\le z\le15,\ z\ne0,1,3),\label{eq:arithmetic}\\
+ \mathcal W_D(2\chi-E_D+\epsilon_0\,1)\mathcal W_D^*
+ &\ge0 \qquad (1\le D\le23).\nonumber
+\end{align}
+These are \cite[eqs.~(21), (28), (38) and Appendix A]{gap}.
+For the last line, the certificate there has the Gram matrix
+$\mathcal W_D^*\mathcal W_D$ on both sides of the middle matrix.
+Its range equals the range of $\mathcal W_D^*$, giving precisely the
+inequality displayed here.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gap}]
+By the averaging computation, the two planar partial traces enter the
+integrated square with coefficients $2/3$ and $2/4$, respectively.
+More precisely, with a two-sided form error bounded by $o(1)H$,
+\begin{equation}\label{eq:curvedK}
+ \mathcal K=\eta H+
+ \tfrac23\sum_{z=0}^{15}e_z\mathcal E_3(R_z)
+ +\tfrac12\sum_{D=1}^{23}\mathcal E_4(R_D[E_D])+o(1)H.
+\end{equation}
+For the two-body term this is \eqref{eq:frames}. For each other term
+subtract the proposed right-hand kernel \emph{before} applying $W_s$.
+Both kernels are integrated finite jets and localized. The planar
+averaging identity makes the difference tend to zero locally, so
+Lemma~\ref{lem:lift} gives the asserted error. This explains why
+translation symmetry of the finite system is unnecessary.
+
+The last line of \eqref{eq:arithmetic} survives pointwise under jet
+substitution. In fact, on the finitely many one-electron modes in that
+line send the normalized monomial of degree $j$ to $u_j(x)$.
+Its fourth exterior power sends the columns of $\mathcal W_D$ exactly to
+$W_4w_{Dr}(x)$ by \eqref{eq:exactjets}. Thus conjugation gives the
+positive inequality on the actual wedged images, even if they have
+linear relations. Integrating, lifting and using \eqref{eq:fourlower},
+we obtain
+\[
+ \mathsf L_4(W_{22}W_{22}^*)\ge
+ \tfrac12\sum_{D=1}^{23}\mathcal E_4(R_D[E_D])
+ -\tfrac{\epsilon_0}2\sum_{D=1}^{23}\mathcal E_4(R_D[1])-o(1)H .
+\]
+For a fixed $D$ the coefficient rows of the $w_{Dr}$ in the
+uncoupled normalized planar basis are orthonormal. Apply this contraction
+to the list of Fock vectors $c_l c_j B_p\psi$ indexed by
+$p+j+l=D,\ j<l$. The sum of squared norms over $r$ is at most
+$(1+o(1))\sum_{p+j+l=D,\,j<l}\|B_p\psi\|^2$. This uses only
+$\|c_l\|,\|c_j\|\le1+o(1)$, and no orthogonality of the actual jets.
+There are $\lfloor(D+1)^2/4\rfloor$ triples.
+By \eqref{eq:jetenergy} the allowance is at most
+$(1222\epsilon_0+o(1))H$, since these counts sum to $1222$ and
+$\frac12 R_D[1]$ uses measure $2\dd\mu$.
+
+Finally $\mathcal E_2(G)\ge(1-o(1))H$ by \eqref{eq:frames}.
+Use \eqref{eq:arithmetic} in \eqref{eq:threetail}, discarding the
+three null sectors as justified after \eqref{eq:planarC}.
+Combining with \eqref{eq:square} and \eqref{eq:curvedK} gives
+\[
+ H^2\ge\mathcal K+
+ \left(1-\eta-\tfrac{61}{4096}-1222\epsilon_0-o(1)\right)H .
+\]
+The constant before the error is $4616733319001/10^{14}>1/25$.
+This proves the assertion.
+\end{proof}
+
+\section{Pinning an arbitrary fixed number of zeros}\label{sec:pins}
+
+\begin{theorem}\label{thm:pins}
+For fixed $k$ there is $\delta_k>0$ such that
+$H_D^2\ge\delta_k H_D$ for all sufficiently large $L$, all divisors of
+degree $k$, all flat twists and all particle numbers.
+For points at pairwise distance bounded below by a fixed positive
+number in physical units, the conclusion holds also for the sum of
+individual normalized point occupations in place of $\dd\Gamma(\Pi_D)$,
+with a possibly smaller constant.
+\end{theorem}
+
+There are two issues. First, the metric on the space of sections with
+prescribed zeros is singular if we divide out the zeros. Uniform
+equivalence of two one-electron norms alone would cost a factor
+exponential in the number of electrons. We control the determinant
+instead. Second, hard constraints have to be replaced by finite
+energies. The estimates below do not depend on the separation of
+points for the span projector.
+
+\subsection{The constrained Hamiltonian}
+
+Put $U_D=H^0(X,\mathcal L(-D))$ and let $P_0$ project onto its Fock
+space inside that of $U$. The compression $P_0 H P_0$ on this space is
+the pair Hamiltonian for $\mathcal L(-D)$ with its singular metric
+$h_0$ induced by the inclusion. Locally this metric is the old metric
+multiplied by the squared modulus of a defining function for $D$.
+Indeed the Wronskian of $af,ah$ is $a^2$ times that of $f,h$.
+This also gives the correct induced metric $h_0^2$ on the line part
+of the output of $T$.
+
+For a large number $R$ independent of $L$, smooth the metric inside
+coordinate disks of physical radius comparable to $R$ centered at each
+point of $D$. Use the rescaled charts from Section~\ref{sec:model}.
+For $R/L\to0$ these disks lie in the coordinate charts, whose
+available physical radii are bounded below by a fixed multiple of
+$L$. Only coordinates are used for the smoothing.
+Choose a smooth radial function $\sigma$ on the plane, equal to
+$|z|^2$ near zero, positive off zero, at most one and equal to one
+outside the unit disk. Set
+\[
+  w=\prod_{p\in D}\sigma(z_p/R),\qquad h_R=h_0/w,
+\]
+extending each factor by one and repeating it according to multiplicity.
+The quotient is a smooth positive metric even with intersecting disks.
+In the log of each metric factor the singular logarithms cancel
+locally, and off the point $\log|z_p|^2$ is harmonic.
+Thus the scalar curvature density of this line, relative to the
+original magnetic field, differs from one by $O_k(R^{-2})$
+with physical derivatives of order $j$ bounded by $C_{k,j}R^{-2-j}$
+for the difference, when $R\ll L$. The same estimates hold for a
+sequence $R\to\infty$ with $R/L\to0$.
+
+For a sufficiently large \emph{fixed} $R$ and all sufficiently large
+$L$ the gap bound of Theorem~\ref{thm:gap} holds for this smooth metric,
+and the on-diagonal evaluation norms in both the input and pair output
+spaces are bounded by two. Otherwise choose arbitrarily large bad
+$R$ and then bad $L\ge R^2$ tending to infinity. This contradicts
+Theorem~\ref{thm:gap} and Lemma~\ref{lem:bergman} for the resulting
+auxiliary sequence. Fix such an $R$.
+
+In the smooth norm on $U_D$ write $M$ for the Gram operator of the
+singular norm, the compression of multiplication by $w$. It satisfies
+\begin{equation}\label{eq:gramdet}
+  0<c_{k,R}1\le M\le1,\qquad \Tr(1-M)\le C_{k,R}.
+\end{equation}
+In fact the trace bound follows by integrating the diagonal evaluation
+bound over the union of the smoothing disks. For the lower bound delete
+disks of a small fixed radius $\rho$ about the points. The evaluation
+bound shows that these disks contain at most half the squared norm
+of any unit section if $Ck\rho^2<1/2$. On the complement each factor
+of $w$ has a positive lower bound depending only on $\rho,R$.
+The same reasoning applies to the compressed weight $w^2$ on
+$H^0(X,\mathcal L(-D)^2\otimes K_X)$, with the square here denoting
+the tensor square of the reduced line. In particular the output norm
+is bounded below uniformly. By \eqref{eq:gramdet} and
+$-\log t\le (1-t)/c_{k,R}$ on $[c_{k,R},1]$ the determinant of $M$
+is bounded below by a positive constant. Every eigenvalue of every
+exterior power of $M$ lies between this bound and one.
+
+For clarity, the linear map whose squared norm gives the energy on
+$\bigwedge^n U_D$ is the alternating sum selecting two slots,
+applying $T$ to them and retaining the remaining $n-2$ slots in
+their original order. On decomposable vectors the sign of term
+$i<j$ is $(-1)^{i+j-3}$. This map is independent of the metrics,
+as is its kernel. The preceding estimates bound the singular
+output norm from below by a constant times the smooth output norm,
+including all spectator slots. Distance to the kernel in the smooth
+domain norm dominates distance in the singular norm. The smooth gap
+therefore proves, on $\ran P_0$,
+\begin{equation}\label{eq:constraint}
+ P_0 H P_0\ge c_k (P_0-P),
+\end{equation}
+where $P$ is the orthogonal projection onto the constrained zero modes
+in the sector in question, in the original physical metric. For
+$n<2$ the constrained interaction is identically zero.
+
+\subsection{Removing the hard constraint}
+
+Let $C\psi$ be the column $B_0(x)\psi$ in
+$L^2(2\dd\mu;\text{Fock})$. Delete from $B_0$ all terms containing
+an annihilator from $U_D^\perp$ and denote the resulting column by
+$C_0$. Then
+\[
+                         \|C-C_0\|\le C_k .
+\]
+To see this, write $B_0$ as the product of the annihilators for
+$u_0(x)$ and $u_1(x)$, and telescope the two replacements by their
+projections. The undeleted factors have bounded norm. For $j=0,1$
+we have $\int\|\Pi_D u_j(x)\|^2\dd\mu(x)\le Ck$, since
+$\rank\Pi_D\le k$ and the integrated jet frame is bounded by
+Lemma~\ref{lem:bergman} and the Schur test. The latter follows by
+applying that test to the Gram kernel of the analysis operator.
+This proves the column estimate without summing over the electrons.
+
+We have $CP_0=C_0P_0$ and $C_0$ intertwines the two vacuum
+projections for the pin modes. Projecting the output of $C$ onto
+that vacuum gives
+\[
+ \|CP_0\psi\|\le \|C\psi\|+C_k\|(1-P_0)\psi\|.
+\]
+For $\psi\perp\ran P$, \eqref{eq:constraint} now bounds
+$\|\psi\|^2$ by a constant times $\|C\psi\|^2+\|(1-P_0)\psi\|^2$.
+The second term is bounded by the expectation of $\dd\Gamma(\Pi_D)$.
+This proves the first assertion. For separated points the Gram
+matrix of the normalized evaluations has a uniform lower bound.
+Along any sequence split the points, after passage to a subsequence,
+into clusters at bounded mutual distances with distances between
+clusters tending to infinity. Different clusters become orthogonal.
+Within a cluster the limiting planar evaluations at distinct points
+are independent by polynomial interpolation. Hence the sum of the
+individual normalized projectors dominates a fixed positive multiple
+of $\Pi_D$ and has the same kernel. This proves Theorem~\ref{thm:pins}.
+\hfill\qed
+
+\section{Zero modes as a bundle over fluxes and pins}\label{sec:statebundle}
+
+We keep track of a line factor in the bundle of states. It contributes
+$-N$ to a degree measured by moving one pin, even on the sphere.
+The other contribution depends on the genus and cancels when one
+electron is removed at fixed magnetic field.
+
+Write $J=\operatorname{Pic}^0(X)$ for the torus of flat twists.
+Use the Poincar\'e bundle trivialized at a fixed $o\in X$, and denote
+by $\mathcal L_\xi$ the magnetic line twisted by $\xi\in J$.
+This choice is compatible with flux coordinates on the cover of $J$
+by harmonic forms, using large gauge transformations equal to one
+at $o$. Indeed holonomy around a cycle determines the flat twist,
+and evaluation at $o$ fixes the remaining constant gauge.
+Write $\theta$ for the integral principal polarization on a Picard torus,
+invariant under translations in cohomology. In a symplectic integral
+basis its representative in period coordinates of period one is
+$\sum_{j=1}^g\dd u_j\wedge\dd v_j$.
+The sign here uses the complex orientation of the Jacobian.
+
+Let $D=x_1+\cdots+x_k$ be the effective pin divisor, with multiplicity.
+Over $J\times X^k$ let $E_{N,k}$ have fiber the common zero space in
+$\bigwedge^N H^0(X,\mathcal L_\xi)$ of the interaction and the pin
+penalty. Put
+\[
+ A(\xi,x_1,\ldots,x_k)=[\mathcal L_\xi(-D)]
+       \in\operatorname{Pic}^{Q-k}(X),
+ \qquad
+ \eta_j=\operatorname{pr}_j^*[\mathrm{pt}],
+\]
+where $\operatorname{pr}_j$ projects onto the $j$th pin and
+$\int_X[\mathrm{pt}]=1$.
+
+\begin{proposition}\label{prop:statebundle}
+For $N>2g-1$ and $Q=3(N+g-1)+k$, $E_{N,k}$ is the pullback of
+a bundle on $J\times\operatorname{Sym}^k X$, including the diagonals.
+Its rank is $r=3^g$ and
+\begin{equation}\label{eq:statech}
+ \frac{1}{r}\ch(E_{N,k})
+   =\exp\!\left(-N\sum_{j=1}^k\eta_j-\frac13 A^*\theta\right).
+\end{equation}
+At fixed flux the bundle is a holomorphic subbundle of the constant
+many-particle space, with the physical Berry connection as its Chern
+connection. On moving one pin over $X$ with the others fixed,
+\begin{equation}\label{eq:pindegree}
+ \int_X\frac{i}{2\pi r}\tr F=-N-\frac{g}{3},
+ \qquad F=\nabla^2.
+\end{equation}
+On the flux torus alone the normalized Chern character is
+$\exp(-\theta/3)$.
+\end{proposition}
+
+\begin{proof}
+In a common local holomorphic frame the antisymmetric wave function
+has only odd powers of the difference coordinate of a pair, at fixed
+midpoint. The zero condition for the first normal jet therefore imposes
+order at least three along that pair diagonal. Vanishing of the jet
+in the quadratic form implies pointwise vanishing by smoothness.
+The kernel of the second quantization of an orthogonal projector
+is the exterior power of its one-particle kernel. The pin condition thus
+imposes the divisor $D$ in each electron coordinate, also for confluent
+jets. These multiplicities add as Cartier divisors, since the pair
+diagonals and the individual pin conditions have distinct irreducible
+components. Consequently the space is naturally the alternating
+space of sections of
+\[
+  (\mathcal L_\xi(-D))^{\boxtimes N}
+       \left(-3\sum_{a<b}\Delta_{ab}\right)
+       \quad\text{on }X^N .
+\]
+The inclusion into the physical space uses the canonical ideal
+inclusions. They are holomorphic in the pin variables, by the universal
+effective divisor on $X\times\operatorname{Sym}^k X$.
+In particular interchanging the pins acts as the identity on the common
+physical fiber.
+
+For a normalized family of reduced lines of degree $Q-k$, the
+completely filled Laughlin direct image $\mathcal V$ has rank $3^g$ and
+$\ch(\mathcal V)=3^g\exp(-\theta/3)$ by Klevtsov and Zvonkine
+\cite[Propositions 1.7--1.8 and Theorems 1--2]{KZbundle}.
+Here their parameters are $b=3$ and $p=0$, with the sign
+linearization on electron permutations. The vanishing and base change
+in that result identify the direct image fiberwise. For the analogous
+fixed-flux construction with a simple zero per marked point see
+Dupont and Klevtsov \cite[Propositions 2.2--2.3 and Theorem 2]{DKpins}.
+The symmetric-power calculation on p.~9 there takes both counts above
+$2g-1$. To allow every fixed $k$, we use the normalized direct image
+from \cite{KZbundle} and the pullback below.
+For genus zero one may directly divide by the
+cubic Vandermonde and all the pin factors in homogeneous coordinates.
+At the indicated degree this leaves only a constant.
+
+To apply the normalized formula jointly, restrict the family
+$\mathcal L_\xi(-D)$ to $o$ in the electron variable.
+Up to a fixed one-dimensional space this restriction is the line
+$\mathcal T=\bigotimes_j\operatorname{pr}_j^*\mathcal O_X(-o)$ on the parameters.
+By the defining property of the normalized Picard family, the reduced
+line is its pullback along $A$ tensored by $\mathcal T$ from the base.
+Each electron contributes one such factor. Thus
+$E_{N,k}\simeq A^*\mathcal V\otimes \mathcal T^{\otimes N}$, giving
+\eqref{eq:statech}. The constant rank and the holomorphic inclusions
+give the subbundle assertion at fixed flux. Orthogonal projection of
+the trivial connection is metric compatible and has the prescribed
+$(0,1)$ part, hence is its Chern connection.
+
+For clarity, let $s_j,t_j$ be the pullbacks of the period coordinates
+under the Abel--Jacobi sum of the pins, locally modulo periods.
+In the same coordinates for flux and pins the class in
+\eqref{eq:statech} uses
+\[
+ A^*\theta=\sum_{j=1}^g
+   (\dd u_j-\dd s_j)\wedge(\dd v_j-\dd t_j).
+\]
+Thus the mixed terms in $-A^*\theta/3$ have coefficient $+1/3$
+in front of $\dd u_j\wedge\dd t_j+\dd s_j\wedge\dd v_j$.
+This sign follows from subtracting the divisor, independently of
+the convention for the mixed class in \cite[eq.~(26)]{DKpins}.
+
+Along the moving coordinate $A$ is a translate of the negative
+Abel--Jacobi map. Its pullback of $\theta$ integrates to $g$, since
+the symplectic pairs in the polarization pull back to dual pairs on
+the curve. On $J$ the map is a translation. The two restrictions now
+follow from \eqref{eq:statech}.
+\end{proof}
+
+\section{Locality of the physical transport}\label{sec:flow}
+
+Work on the fixed Fock space of all square-integrable sections, using
+physical distance and $\dd\mu$. A local measurement is a bounded
+operator on the fermionic Fock factor of a region, with the usual
+fermionic embedding. We use the charge preserving part, since gauge
+averaging preserves the compression to fixed particle number. Disjoint
+such algebras commute. Support is specified before projection.
+
+Extend $H$ to $H_B$ by projecting each argument of each pair
+separately with $B$. Use the bounded operator
+\begin{equation}\label{eq:ambient}
+ \mathcal H=H_B+\dd\Gamma(\Pi_D)-\dd\Gamma(B).
+\end{equation}
+At fixed $L$ these terms use finitely many one-particle modes.
+In the $N$-particle sector the ground energy is $-N$ with the
+prescribed ground projection $P$. Indeed the terms preserve the
+number outside $U$, and with at least one electron outside, the
+energy is at least $-N+1$. Theorems~\ref{thm:gap} and~\ref{thm:pins}
+supply a gap $\delta>0$ in this sector. All generators below preserve
+charge. We need no gap between sectors.
+
+A flux velocity $a$ changes the unitary connection by $-2\pi i a$,
+where $a$ ranges over a bounded smooth family of closed real one-forms
+in reference units. Integral periods give a loop with endpoint
+identification by the inverse of the circle-valued gauge, lifted to
+Fock space. A unit pin velocity refers to the physical metric.
+
+Partition $X$ into cells about a maximal unit-separated net $\Lambda$.
+There are at most $C(1+r)^2$ centers in any ball of radius $r$.
+Call an operator local at $x$ of strength $b$ if it is a norm-convergent
+sum over integers $r\ge1$ of neutral operators on the cells meeting
+the $r$-ball about $x$, of norms at most $C_m b(1+r)^{-m}$ for
+every $m$, uniformly in the parameters. Equivalently one can use
+approximants on these balls with rapidly decreasing error and total
+norm $O(b)$, by differencing. A commutator of two such operators
+is local at either center with the product strength times arbitrary
+inverse powers of one plus the distance between centers. Indeed terms
+with disjoint support vanish, and the larger radius in every remaining
+pair controls both this distance and the radius of the union.
+
+\begin{lemma}\label{lem:flow}
+There are bounded self-adjoint generators $K_u$, linear in the
+velocity $u$, with
+\begin{equation}\label{eq:flow}
+ \partial_u P=i[K_u,P],\qquad PK_uP=0,\qquad F(u,v)=P[K_u,K_v]P,
+\end{equation}
+where $F$ is the curvature of the projected connection. For motion
+of one pin, $K_u$ is local of strength one at that pin, including at
+collisions. For a flux direction $a$,
+\[
+ K_a=\sum_{x\in\Lambda}K_{a,x},\qquad K_{a,x}\ \text{local at }x
+ \text{ of strength }L^{-1}.
+\]
+If $a(x)=0$ the strength there is $L^{-2}$. If $a$ vanishes on a fixed
+reference neighborhood of $x$, the strength there is $\rapid$.
+The decomposition is gauge covariant. On changing the background by
+a smooth closed form vanishing on a fixed reference neighborhood
+of $x$, $K_{a,x}$ changes in norm by $\rapid$.
+\end{lemma}
+
+\begin{proof}
+First consider a smooth kernel with the bounds of
+Lemma~\ref{lem:bergman}. Its block between cells $x,y$ has trace
+norm rapidly decreasing in $d(x,y)$. Extend with smooth cutoffs in
+larger unit charts and expand in two Fourier bases. Integration by
+parts bounds the sum of absolute coefficients, and restriction to
+cells is contractive. Each normalized rank-one kernel lifts to a
+creation times an annihilation of norm at most one. Thus $\dd\Gamma(B)$
+is a sum of local terms of strength one, grouped by the first cell
+and symmetrized. Bounded multipliers on either side of a block are
+allowed. The same localization for $H_B$ follows by integrating
+\eqref{eq:energy} cell by cell and truncating the two row vectors in
+\eqref{eq:exactjets} to balls. The frame connection term cancels in
+the exterior product.
+
+For the flux estimates let $D_0=\bar\partial_{\mathcal L}$ and
+$R=(D_0D_0^*)^{-1}$ on $(0,1)$-forms. Differentiating $D_0B=0$ and
+$B^2=B$ gives
+\begin{equation}\label{eq:fluxB}
+ \partial_a B=S_a+S_a^*,\qquad S_a=2\pi i D_0^*R\,a^{0,1} B .
+\end{equation}
+The lower bound on $D_0D_0^*$ from Lemma~\ref{lem:bergman} gives
+exponential off-diagonal $L^2$ bounds on $R,D_0^*R$. Indeed test
+$D_0D_0^*v=w$ against $e^{2h}v$, with $h$ a small positive multiple
+of distance to the support of $w$. Taking real parts yields
+\[
+ \|D_0^*(e^hv)\|^2
+ \le \|e^hw\|\|e^hv\|+C\|\dd h\|_\infty^2\|e^hv\|^2
+\]
+by the product rule, first with smooth Lipschitz approximants.
+Absorb the last term and apply the product rule again. Interior
+elliptic estimates on nested unit balls control derivatives by the
+local $L^2$ norm and derivatives of the source, uniformly in physical
+gauges.
+
+Apply these estimates to columns of $a^{0,1}B$, including derivatives
+in the other variable, summing source cells. The resulting kernel
+and jet bounds have the extra factor $L^{-1}$, since the physical
+derivatives of order $j$ of $a$ are $O(L^{-1-j})$. When $a(x)=0$
+use instead $C L^{-2}(1+d(x,y))$ at source cell $y$. Polynomial
+losses are absorbed by the rapid tails. When $a$ vanishes on a
+reference ball about $x$, only macroscopically distant sources occur.
+These estimates give the asserted strengths for the derivatives of
+the block and pair terms. In a smaller ball the kernels and their
+first flux derivatives change by $\rapid$ under a remote change of
+background. For $B$ integrate \eqref{eq:fluxB} along that change.
+For $S_a$ differentiate the right side, using
+$\partial R=-R\,\partial(D_0D_0^*)R$. Each term contains either
+the preceding derivative of $B$ or a differential operator supported
+in the remote region. Apply the same weighted and interior estimates.
+
+For the pins, cluster points at distance at most one by transitive
+closure, counting multiplicities. Freeze this partition when computing
+a derivative. Each cluster lies in a bounded chart. In a local
+holomorphic frame use the divided differences at the first $j$ points
+of that cluster, for each $j$ up to its size, of the holomorphic
+evaluation row on projected sections. Their adjoints form columns
+of a map $W_D$. Cauchy's formula on a slightly larger circle, with
+denominator $\prod_{\ell\le j}(z-z_\ell)$, proves smoothness through
+collisions, uniform bounds and rapid spatial tails, also for first
+pin derivatives. For a flux change transport the holomorphic frame
+by local gauge with primitive zero at the chart center. Its derivative
+is $O(L^{-1})$ there on a bounded chart, or $O(L^{-2})$ if the
+form vanishes at the center. Thus the column estimates hold for flux
+derivatives with the distance weights above.
+
+The Gram matrix $W_D^*W_D$ is uniformly positive. Otherwise take a
+subsequence on which all intercluster distances have limits in
+$[1,\infty]$. In each group at bounded distances, the limiting plane
+functionals are independent by polynomial Hermite interpolation.
+The local Fock normalization ensures invertible limiting frame changes,
+after taking a subsequence. Different groups are orthogonal in the
+limit. The inverse Gram matrix has rapid off-diagonal bounds between
+clusters by the characteristic polynomial and the uniform lower bound.
+Consequently
+\[
+ \Pi_D=W_D(W_D^*W_D)^{-1}W_D^*,\qquad
+ \partial\Pi_D=(1-\Pi_D)(\partial W_D)(W_D^*W_D)^{-1}W_D^*
+                      +\text{adjoint}
+\]
+give the required estimates. The flux derivative can be grouped by
+the differentiated cluster, assigned to a nearest cell. Changes of
+basis within a cluster do not affect that group's contribution since
+$1-\Pi_D$ kills the columns. This gives gauge covariance. The same
+off-diagonal bounds in the inverse matrix identity show that remote
+changes have rapidly small effect on each local term. These arguments
+prove the estimates before filtering.
+
+We give the propagation argument to specify the uniformity for
+continuum measurements. Following the spectral flow method
+\cite{BMNSflow}, take $w$ real even Schwartz with integral one and
+Fourier support in $(-\delta,\delta)$. Put
+$W(t)=\int_t^\infty w(s)\dd s$ for $t>0$ and extend oddly.
+Then $W$ has all absolute moments finite and
+$\int W(t)e^{it\omega}\dd t=i/\omega$ for $|\omega|\ge\delta$.
+Set
+\[
+ K_u=\int W(t)e^{it\mathcal H}(\partial_u\mathcal H)
+                        e^{-it\mathcal H}\dd t.
+\]
+Matrix elements between the ground space and its complement in the
+fixed sector give the first identity of \eqref{eq:flow}, and oddness
+gives the second. Thus evolution by $iK_u$ on ground vectors is
+physical parallel transport. The last identity follows by expanding
+$P[\partial_uP,\partial_vP]P$.
+
+This filter takes local inputs of strength $b$ to local outputs of
+strength $b$. Indeed, decompose $\mathcal H$ into the self-adjoint
+supported terms $h_Z$ above, indexed with multiplicity. For every $p$,
+\[
+ \sup_y\sum_{Z\ni y}|Z|(1+\operatorname{diam}Z)^p\|h_Z\|\le C_p
+\]
+by quadratic volume growth, where $|Z|$ counts cells. For large $r$
+truncate the input to radius $r/8$, and evolve inside radius $r$
+using only terms of diameter at most $s=r^{1/4}$. For this truncated
+evolution $\tau_t$ and neutral $A,C$ on $Z_0,Y$ respectively,
+\[
+ \|[\tau_t(A),C]\|\le 2\|A\|\|C\|\,|Z_0|
+          \exp(v|t|-\dist(Z_0,Y)/s).
+\]
+Here $v$ is independent of the truncation. Differentiate the commutator,
+remove the commutator with the sum of evolved terms touching $Z_0$
+by unitary conjugation, and bound the remaining integral by
+$2\|A\|\sum_{Z\cap Z_0\ne\varnothing}\int_0^{|t|}
+\|[\tau_{\pm u}(h_Z),C]\|\dd u$. Iteration gives chains of overlapping
+supports ending at $Y$. For $j$ steps insert the factor
+$\exp(j-\dist(Z_0,Y)/s)\ge1$ on contributing chains, using the cell
+centers for distances. The interaction sum and the time simplex
+volume give the bound.
+
+In Duhamel's formula for the difference of evolutions, terms of
+diameter greater than $s$ touching the ball have summed norm
+$O_p(r^2 s^{-p})$. The remaining omitted terms touching it lie
+at the boundary within distance $s$ and have total norm $O(r^2)$.
+Apply the commutator estimate to these for $|t|\le r^{1/4}$.
+All errors are rapidly small in $r$ times $b$, including the
+remaining times after integration against $W$. Taking $r$ a small
+fixed multiple of $L$ gives the remote comparison as well. Indeed,
+on the truncated ball the two Hamiltonians and inputs differ by
+$\rapid$ in norm, using truncations by cutting the kernel rows
+to balls and differencing successive cuts.
+\end{proof}
+
+We also use the filter
+$\mathcal E(A)=\int w(t)e^{it\mathcal H}Ae^{-it\mathcal H}\dd t$.
+It has the same locality property. For neutral $A$ it commutes with
+$P$ and $P\mathcal E(A)P=PAP$.
+
+\section{Flux transport and protection on disks}\label{sec:protection}
+
+Fix $D$ and use period-one coordinates on $J$, with closed
+representatives for an integral symplectic basis. They may be changed
+by exact forms, with the gauges normalized at the fixed basepoint.
+This preserves the bundle and its Chern classes, since on the cover
+the gauge for the change of representative intertwines the lattice
+identifications. It need not preserve the projected connection.
+Write $r=3^g$, and set $\mathcal F=iF/(2\pi)$.
+
+\begin{proposition}\label{prop:protection}
+For a closed disk contained in a slightly larger embedded disk in
+the reference surface, and every bounded measurement $A_0$ supported
+in the smaller disk,
+\begin{equation}\label{eq:disk}
+ \left\|P A_0 P-\frac{\tr(P A_0 P)}r P\right\|
+           \le C_m L^{-m}\|A_0\|\qquad(m\ge1).
+\end{equation}
+The constants are uniform in fluxes and all ordered pin configurations.
+One may take finitely many such disk pairs, or a compact smooth family
+with uniform margins.
+\end{proposition}
+
+We give the proof in steps. The argument for $g\ge2$ uses both the
+first and second Chern characters. On the torus one can instead start
+with magnetic translations. The sphere has $r=1$.
+
+\subsection{Local formulas for the curvature}
+
+For any smooth real reference function $f$ put
+$R_f=P\dd\Gamma(f)P=P\dd\Gamma(B f B)P$, where a one-particle
+function denotes multiplication and all compressions act on $\ran P$.
+For any neutral observable $A_x$ local at $x$ of strength $b$,
+\begin{equation}\label{eq:densitycomm}
+ \|[R_f,P A_x P]\|\le C b/L.
+\end{equation}
+Indeed the constant $f(x)$ contributes only a scalar. Apply the even
+filter at the end of Section~\ref{sec:flow} to
+$\dd\Gamma(B(f-f(x))B)$. Its compression is unchanged and it now
+commutes with $P$. Before filtering it is the integral of the lifted
+evaluation projectors weighted by $f(y)-f(x)$, by the resolution of
+identity. Thus each filtered cell term at $y$ has strength at most
+$C(1+d(x,y))/L$. Commute with $A_x$ and sum the rapid tails.
+
+For fixed $a,b$ in the flux directions write
+\begin{equation}\label{eq:fluxparts}
+ \mathcal F(a,b)=\sum_{x\in\Lambda}P C_x(a,b)P,\quad
+ C_x(a,b)=\frac{i}{4\pi}\sum_{y\in\Lambda}
+ \big([K_{a,x},K_{b,y}]-[K_{b,x},K_{a,y}]\big).
+\end{equation}
+By Lemma~\ref{lem:flow} each $C_x$ is alternating, local at $x$
+of strength $O(L^{-2})$, improved to $O(L^{-3})$ if either form
+vanishes at $x$. For the terms in which that form occurs at $y$,
+subtract a smooth closed form of size $O(d(x,y)/L)$ with its value
+at $y$, using differentials of cutoff coordinates. The distance loss
+is absorbed by the commutator tails. In particular $\mathcal F$ is
+bounded. Furthermore,
+\begin{equation}\label{eq:localwedge}
+ \sum_j a_j\wedge b_j=0\quad\Longrightarrow\quad
+ \sum_j\mathcal F(a_j,b_j)=O(L^{-1})
+\end{equation}
+for any fixed finite list. To see this, at each $x$ replace both
+forms by linear combinations of two cutoff coordinate differentials
+with the same values at $x$. This costs $O(L^{-3})$ per cell.
+The replacements cancel by alternation in a two-dimensional space.
+
+We will use the following variation bounds for \eqref{eq:fluxparts}
+between two fluxes joined by a straight segment of bounded length.
+The trace changes by $\rapid$, and the endomorphism changes by
+$O(L^{-1})$ in parallel frames. To verify them, work termwise and
+change the segment velocity $h$ to $h+\dd f$ vanishing on a fixed
+reference ball about $x$. The local primitive extended by cutoff
+has uniformly bounded smooth norms. The new segment has generator
+commuting with $C_x$ up to $\rapid$ by Lemma~\ref{lem:flow} and
+summation over the centers. Along it $C_x$ itself changes by $\rapid$,
+by the remote comparison there, retaining only $y$ in a smaller ball.
+Consequently the compressed term in the new parallel frame changes
+by $\rapid$ throughout the segment. In the gauge identification
+by the lift of $e^{2\pi i t f}$ at time $t$, the compressed terms for
+the two paths agree by covariance. The two parallel frames differ
+by a unitary whose infinitesimal change is given in one frame by
+$\pm 2\pi i R_f$, from differentiating this gauge. Hence the cost of
+comparing the two conjugations is $O(L^{-3})$ by
+\eqref{eq:densitycomm}, and the trace has no such cost. Explicitly,
+one may replace the term in the new parallel frame by its initial
+value, differentiate only the relative unitary conjugating that
+fixed value, and replace it back inside the commutator, since
+$\|R_f\|\le N\|f\|_\infty$. Summing proves both bounds.
+
+\subsection{The initial flux estimate in higher genus}
+
+On extending parameter space to include exact directions, gauge
+covariance gives $P(t)=e^{2\pi i t\dd\Gamma(f)}P e^{-2\pi i t\dd\Gamma(f)}$
+along $\dd f$. Since multiplication operators commute,
+\[
+ F(\dd f,\dd h)=-(2\pi)^2[R_f,R_h].
+\]
+Indeed the projected connection in the two-parameter gauge frame is
+constant with coefficients $2\pi i R_f,2\pi i R_h$.
+By \eqref{eq:fluxparts} and \eqref{eq:densitycomm} the bounded
+Hermitian matrix $Z=i[R_f,R_h]$ commutes with each of $R_f,R_h$
+up to $O(L^{-1})$. This forces $Z=o(1)$ in fixed rank. Otherwise
+pass to a subsequence with convergent ordered eigenvalues and use
+the spectral block for a nonzero limiting eigenvalue. The off-block
+entries of both $R_f,R_h$ tend to zero because of the separation
+of the eigenvalues. The trace of $Z$ on the block then tends to
+zero by taking the trace of the within-block commutator, a contradiction.
+This argument allows the two original matrices to grow in norm.
+
+Fix basis forms $a_1,b_1,\ldots,a_g,b_g$ with
+$\int_X a_i\wedge b_j=\delta_{ij}$, and put $M=\mathcal F(a_1,b_1)$.
+Every two-form of integral zero is exact and hence a finite sum
+of $\dd f\wedge\dd h$, by writing a primitive as a sum of coordinate
+one-forms times functions using a partition of unity. Thus
+\eqref{eq:localwedge} gives, on the flux torus,
+\begin{equation}\label{eq:approxM}
+ \mathcal F=M\theta+o(1).
+\end{equation}
+The errors are uniform by the same subsequence argument. In a
+compact family of metrics one can take the same basis forms on the
+fixed reference surface. Write $\langle\cdot\rangle_J$ for normalized
+Lebesgue integration. Using \eqref{eq:statech} at fixed $D$ and
+Chern--Weil theory, integrate $\tr\mathcal F/r$ over the first
+coordinate pair and $\tr(\mathcal F\wedge\mathcal F)/(2r)$ over the
+first two pairs, averaging the unused coordinates. For $g\ge2$,
+\[
+ \langle\tr M/r\rangle_J=-1/3,\qquad
+ \langle\tr M^2/r\rangle_J=1/9+o(1).
+\]
+Thus the mean squared Hilbert--Schmidt norm of $M+I/3$ tends to
+zero. The parallel-frame variation estimate makes this uniform.
+In particular $\mathcal F=-I\theta/3+o(1)$.
+
+\subsection{A uniform commutator bound}
+
+Let $U_a$ denote ground transport from a fixed basepoint around a
+unit flux loop in direction $a$, including the endpoint identification.
+For the tuple of basis loops write
+\[
+ \lambda(U)=\min_{\tr Z=0,\ \|Z\|_{\rm HS}=1}
+                 \max_a\|[Z,U_a]\|_{\rm HS}.
+\]
+If $\mathcal F=-I\theta/3+o(1)$, then for basis directions $a,b$,
+\begin{equation}\label{eq:weylloop}
+ U_a U_b=e^{2\pi i\theta(a,b)/3}U_b U_a+o(1).
+\end{equation}
+Indeed the transport around the coordinate square in order
+$a,b,-a,-b$ is $U_b^{-1}U_a^{-1}U_b U_a$. Removing a scalar
+connection with the prescribed scalar curvature on the square
+leaves curvature of norm $o(1)$. Its boundary transport differs
+from the identity by at most the integral of the curvature norm:
+use a frame parallel on one edge and on lines perpendicular to
+that edge, then integrate the remaining connection coefficient.
+The same argument preserves any uniform error order.
+
+Every exact tuple in \eqref{eq:weylloop} in dimension $3^g$ is
+irreducible. Take a common eigenvector for the $g$ commuting first
+members of the pairs. Applying the second members with exponents
+$0,1,2$ yields $3^g$ distinct joint eigenlines permuted transitively
+up to phases. The commutant is scalar. Compactness therefore gives
+a constant $c_*>0$ depending only on $g$ such that
+$\lambda(U)\ge 3c_*$ for exact tuples, and $\lambda(U)\ge 2c_*$
+for sufficiently accurate approximate tuples.
+
+\paragraph{The torus starting point.}
+On a flat torus take constant forms and let $\nabla^0$ be the
+initial one-particle connection including any initial flux.
+For a basis form $a$ choose the constant vector $v_a$ by
+$\iota_{v_a}\dd A=2\pi a$. Its physical length is $O(L^{-1})$.
+The unitary $M_a(s)=\exp(s\nabla^0_{v_a})$ is translation with
+parallel transport. Conjugating the connection by it gives
+$\nabla^0-2\pi i s a$ by the curvature commutator. It transports
+the whole model to flux $sa$ relative to the initial value with
+pins translated by $-s v_a$, jets included. Its exterior power
+is parallel on this path: the compression of $\nabla^0_{v_a}$
+to $U$ is zero since the $(0,1)$ derivative annihilates $U$
+and its adjoint gives the other constant direction. This remains
+true at flux $sa$ since $a(v_a)=0$.
+
+For the gauge $G_a$ with $G_a^{-1}\dd G_a=2\pi i a$ the endpoint
+operator on one-particle sections is $T_a=G_a^{-1}M_a(1)$.
+The translation commutator and
+$M_a(1)G_b=e^{2\pi i b(v_a)}G_b M_a(1)$ give
+\[
+ T_a T_b=e^{i\,\dd A(v_a,v_b)}T_b T_a
+         =e^{2\pi i\theta(a,b)/Q}T_b T_a .
+\]
+The exponent is multiplied by $N$ on the exterior power.
+Replacing the moving pins by fixed ones changes the transported
+vectors in ambient norm by $O(L^{-1})$. Indeed interpolate the pin
+displacement by a factor in $[0,1]$. The final vertical edge has
+generator of norm $O(L^{-1})$, and the curvature on the strip is
+$O(L^{-2})$ by \eqref{eq:flow}, since a pin generator commutes
+with the flux sum up to $O(L^{-1})$ per unit pin speed. Apply the
+same parallel-frame estimate on the strip. Products of two loop
+operators thus agree on ground vectors with the corresponding
+ambient products up to $O(L^{-1})$ by unitarity. More explicitly,
+writing $\mathcal T_a=\bigwedge^N T_a$, we compare
+$U_a U_b$ first with $\mathcal T_a U_b$ on the initial fiber,
+then with $\mathcal T_a\mathcal T_b$ in the ambient space.
+Only $U_b$ in the first comparison needs to preserve the initial
+fiber. The translated pins of $\mathcal T_b$ cause no domain issue
+in the second comparison. Since $N/Q\to1/3$,
+this proves \eqref{eq:weylloop} for the starting torus with all pins.
+
+\paragraph{Consequences of a positive bound.}
+Suppose at a base flux $\lambda(U)\ge c_*$ for one smooth choice of
+basis representatives. For a neutral observable $A_x$ local at $x$
+of strength one, its compression has covariant derivative
+$P i[A_x,K_a]P$ along each straight segment, holding $A_x$ fixed
+in the ambient space. This has norm $O(L^{-1})$. At the endpoint
+the large gauge also changes its compression by $O(L^{-1})$.
+Here is the estimate even for arbitrary bounded local measurements.
+For a term of radius $s$ inside a coordinate ball, subtract a constant
+phase and take a real logarithm $f$ of the gauge there with
+$\|f\|_\infty\le C(1+s)/L$, setting it to zero outside the support
+cells. The subtracted constant does not act on neutral observables.
+In differentiating the conjugation by $e^{it\dd\Gamma(f)}$ between
+ground vectors, $\dd\Gamma(f)P=\dd\Gamma(fB)P$ has norm at most
+$\|fB\|_1\le C(1+s)^3/L$ by the cell trace norm estimate.
+Here $\|\cdot\|_1$ is trace norm. Sum with the rapidly decaying
+term norms, treating radii above a fixed small multiple of $L$
+by the trivial bound. Therefore $P A_x P$ commutes with every
+basis holonomy up to $O(L^{-1})$. By the definition of $\lambda$,
+\begin{equation}\label{eq:weakscalar}
+ P A_x P=\frac{\tr(P A_x P)}r P+O_{c_*}(L^{-1}).
+\end{equation}
+The constants depend only on the locality bounds, not on the choice
+of the operator. Transport along bounded straight segments gives the
+same estimate at every other flux, since the observable there may
+likewise be held fixed during comparison.
+
+Now apply \eqref{eq:weakscalar} to the terms $L^2 C_x$ in
+\eqref{eq:fluxparts}, for \emph{any} smooth choice of basis
+representatives. Summing shows that the traceless flux curvature is
+$O_{c_*}(L^{-1})$. Its normalized trace is $-\theta/3+\rapid$,
+by the trace variation bound and the periods in \eqref{eq:statech}.
+Thus \eqref{eq:weylloop} holds to $O_{c_*}(L^{-1})$, improving
+$\lambda(U)$ to at least $2c_*$ at large $L$.
+
+For $g=1$ deform the flat reference metric smoothly to the given
+metric at fixed area, using the same closed basis forms. Choose
+connections continuously along this path by taking primitives of
+the differences of the area forms multiplied by $-iQ$. The ground
+projections and transport are continuous for fixed $L$ by the gap
+and smooth dependence of the one-particle projectors (identify
+the spaces by the volume densities). All constants above are
+uniform on this compact path. Hence $\lambda(U)$ cannot first reach
+$c_*$, by the improvement just proved. The argument is uniform in
+the base flux and the pins. For compact families one may use
+normalized convex interpolation with a fixed flat metric on the
+same torus. For $g\ge2$ the initial bound already follows from
+\eqref{eq:approxM} and the variance argument.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:protection}]
+Choose all basis representatives zero on a neighborhood of the
+measurement disk by subtracting differentials of cutoff primitives
+on the larger disk. The preceding paragraph gives a uniform positive
+commutator bound for these loops. Their generators commute with any
+neutral norm-one measurement in the smaller disk up to $\rapid$:
+use the vanishing estimate of Lemma~\ref{lem:flow} on a slightly
+enlarged disk, and truncate all other terms to radii smaller than
+the distance to the measurement region. The endpoint gauges are
+constant there. Thus the compressed measurement commutes with
+every loop up to $\rapid$, proving \eqref{eq:disk}.
+\end{proof}
+
+\begin{proposition}\label{prop:response}
+On the full flux and ordered pin space, including the diagonals, the
+traceless part of $F$ is $\rapid$. On flux directions
+$\mathcal F=-I\theta/3+\rapid$, and \eqref{eq:weylloop} holds with
+error $\rapid$. For pin directions at positive reference distance
+from one another, the entire mixed curvature is $\rapid$. The same
+rapid bound holds for the covariant derivative of $P n_c P$ under
+motion of a pin a positive reference distance from $c$, where $n_c$
+is the occupation of the normalized evaluation vector at $c$.
+\end{proposition}
+
+\begin{proof}
+Use \eqref{eq:flow} for each pair of velocities. The commutators
+are sums of local terms with at most polynomial strengths and
+polynomially many centers, even in reference units for pin motion.
+Truncate each term to fit a disk from a finite cover with a uniform
+margin and apply \eqref{eq:disk}. The flux trace estimate and the
+square argument give the flux conclusions. In particular $U_a^3$
+commutes with every basis loop to rapid accuracy. Applying the
+commutator bound to its traceless part shows that the cube is scalar
+to that accuracy. The finite Heisenberg relations are projective:
+the individual scalar phases depend on the choice of lifts.
+For separated pin
+velocities the commutators themselves are rapidly small. Finally
+$n_c$ is local at $c$ by Lemma~\ref{lem:bergman} and independent of
+the pins, so its compressed derivative is $P i[n_c,K_u]P$.
+\end{proof}
+
+\section{Exchange from the physical Berry curvature}\label{sec:braiding}
+
+Fix the magnetic line and the flat flux. All lengths below, unless
+indicated otherwise, are measured in the reference metric.
+A separated family has a fixed positive lower bound on the distances
+specified in the argument. We allow constants in $\rapid$ to depend on
+these bounds and on the fixed paths. In this section we take $k\ge2$. Set
+\[
+ \Omega_{N,k}=\frac{i}{2\pi r}\tr F_{N,k},\qquad r=3^g,
+\]
+on the ordered pin space $X^k$. This is a real closed two-form, smooth
+also at coincident pins. For the convention $\nabla=P\dd$, scalar
+curvature on an oriented spanning disk gives the boundary transport
+$\exp(2\pi i\int\Omega_{N,k})$. We will evaluate real curvature
+integrals before exponentiating. This distinction matters both for
+division by three and for the sign of an exchange.
+
+\subsection{Single-pin calibration}\label{subsec:calibration}
+
+For a fixed divisor $Z$ of $k-1$ spectators write
+$\omega_Z(x)$ for the restriction of $\Omega_{N,k}$ to $x\mapsto x+Z$,
+using the ordered pullback. On a coordinate disk a calibration can
+be measured by putting all spectators outside a slightly larger disk.
+Here and below spectator points can be repeated. The following
+consequence of locality makes the choice immaterial.
+
+\begin{lemma}\label{lem:singlepin}
+There is a smooth two-form $\beta_{N,k}$ on $X$ such that
+$\omega_Z(x)=\beta_{N,k}(x)+\rapid$ whenever $x$ is separated
+from $Z$, uniformly also through collisions within $Z$.
+In particular on separated configurations
+\begin{equation}\label{eq:separatedpins}
+ \Omega_{N,k}=\sum_{j=1}^k\operatorname{pr}_j^*\beta_{N,k}+\rapid .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take two choices of spectators remote from a small disk about $x$.
+They can be connected by motions staying outside a slightly smaller
+disk, since the complement is connected. The paths can have uniformly
+bounded length by moving the points separately and allowing collisions.
+For any small coordinate square $S$ of side $s$ in this smaller disk,
+Stokes' theorem on the product of $S$ and the motion gives
+\[
+ \left|\int_S(\omega_Z-\omega_{Z'})\right|\le C_a s L^{-a}
+ \qquad\text{for every }a.
+\]
+Indeed on the lateral faces only mixed components occur, rapidly small
+by Proposition~\ref{prop:response}. We need no differentiability
+estimate on the error along the interpolating motion.
+
+At either endpoint the first derivatives in $x$ of the form coefficients
+are bounded by a polynomial in $L$. To see this, keep the spectator
+jet span fixed. The extra rank-one projector is formed from the component
+of the normalized evaluation vector at $x$ orthogonal to this span.
+Its norm before renormalization is $1+\rapid$ by
+Lemma~\ref{lem:bergman}, using the cluster divided differences in
+Lemma~\ref{lem:flow}. Their rapid tails and uniformly bounded inverse
+Gram matrices apply even as distinct spectators approach one another.
+The first two derivatives of the extra projector
+are polynomially bounded in reference coordinates. The same follows
+for $P$ by the contour formula and Theorem~\ref{thm:pins}, since
+second quantization on this sector costs at most $N$. Now use
+$F=P(\dd P\wedge\dd P)P$ on the fiber. Dividing by $s^2$, the
+pointwise error is bounded by $C_a L^{-a}/s+C L^b s$ for some fixed
+$b$. Take $s$ an arbitrarily small inverse power of $L$ and then $a$
+sufficiently large. This proves the pointwise assertion between any
+two such choices. Patch remote reference choices with a fixed smooth
+partition of unity to obtain $\beta_{N,k}$. The mixed bound gives
+\eqref{eq:separatedpins}.
+\end{proof}
+
+On a disk $\mathcal D$ containing the paths take a real primitive $\alpha$ of
+$\beta_{N,k}$. For a braid in $\mathcal D$ define the single-particle factor by
+\begin{equation}\label{eq:calibrationfactor}
+ \exp\!\left(2\pi i\sum_j\int_{x_j}\alpha\right).
+\end{equation}
+The sum of the strands is closed as a one-chain, even for a permutation
+of endpoints. Hence this factor is independent of the primitive.
+One may use $\omega_Z$ in place of $\beta_{N,k}$, for any common
+remote reference on a slightly enlarged disk, with a rapid error by
+Stokes' theorem. In particular this prescription uses a single moving
+pin in the same particle sector and at the same field. It removes the
+one-body geometric phase as well as the magnetic area term.
+
+\subsection{One collision}
+
+For $k\ge2$, fix a small oriented closed disk $\mathcal D$, a spectator $y$
+in its interior and $k-2$ other spectators $Z$ outside $\mathcal D$. Take
+all these points separated from one another and from $\partial \mathcal D$.
+Define
+\begin{equation}\label{eq:collisionmass}
+ m_{N,k}=\int_{\mathcal D}(\omega_{y+Z}-\beta_{N,k}).
+\end{equation}
+The value is independent of the indicated choices up to $\rapid$.
+For fixed center $y$, shrinking to a smaller disk about $y$ costs a
+rapid error by Lemma~\ref{lem:singlepin}. With that disk fixed one
+may move the exterior spectators by Stokes' theorem on the swept
+three-chain, since the moving directions pair only with a remote
+boundary direction on its sides. Repeated exterior spectators are
+allowed by the same argument. To move $y$ slightly, take a disk
+containing its entire short motion in the interior and use the same
+side estimate. Finitely many such moves and resizings suffice by
+connectedness. Permutation symmetry gives the same number for each
+pair. These arguments are uniform for choices in fixed separated
+compact families, by a finite cover with smaller disks and bounded
+length motions.
+
+With $k-1$ distinct spectators fixed, integrate over $X$ in the moving
+variable, isolating each spectator in its own disk.
+Equations~\eqref{eq:pindegree} and \eqref{eq:collisionmass} give
+\begin{equation}\label{eq:massbalance}
+ -N-\frac{g}{3}
+    =\int_X\beta_{N,k}+(k-1)m_{N,k}+\rapid .
+\end{equation}
+For $g=0$ the mixed cohomology of two copies of the surface vanishes.
+Thus the integral of the single-pin background must be controlled
+as well. We give one comparison that works for every genus.
+
+\subsection{Removing one electron}\label{subsec:electron}
+
+Use a prime to denote the sector $(N-1,k+3)$ at exactly the same
+magnetic line. The identity
+$3(N-1+g-1)+k+3=Q$ ensures that both sectors are completely filled
+after imposing the pins. In this subsection we compare them only
+on disks of small fixed size.
+
+\begin{lemma}\label{lem:contraction}
+Let $x$ range in a sufficiently small closed coordinate disk $\mathcal D$,
+with $k-1$ fixed spectators $Z$ of which at most one is inside $\mathcal D$.
+Assume the others are separated from $\mathcal D$. There is a point $c$
+separated from $\mathcal D$ and all spectators such that, on $\mathcal D$,
+\begin{equation}\label{eq:remotecontraction}
+ \omega'_{Z+3c}-\omega_Z=\dd\lambda,\qquad
+ \|\lambda\|_{C^0}=\rapid .
+\end{equation}
+The point may depend on the sector and flux, with uniform separation.
+\end{lemma}
+
+\begin{proof}
+Write $e_c$ for a unit vector in the evaluation line at $c$ and
+$a_c$ for its fermionic annihilator, $n_c=a_c^*a_c$.
+At one $x_0$ in the disk let $P_0$ be the ground projection.
+The reproducing identity for the one-particle Bergman kernel gives
+\[
+ \int_X B(c,c)\,\frac{\Tr(P_0 n_c)}{r}\,\dd\mu(c)=N,\qquad
+ \int_X B(c,c)\,\dd\mu(c)=\dim U=Q+1-g ,
+\]
+where $U=H^0(X,\mathcal L_\xi)$ and $B(c,c)$ denotes
+the diagonal in the Hermitian metric. The integrand's occupation
+factor lies in $[0,1]$. As $N/(Q+1-g)\to1/3$ and the Bergman
+diagonal is uniformly bounded, we can exclude small fixed
+neighborhoods of the disk and the spectators of total Bergman weight
+less than $(Q+1-g)/8$ and still find $c$ with occupation at least
+$1/8$. By Proposition~\ref{prop:protection} the compression
+$P_0n_cP_0$ is scalar up to a rapid error. Here one can truncate $e_c$
+to a fixed small reference disk about $c$ with rapid error by
+Lemma~\ref{lem:bergman} and the norm bound for fermionic annihilators.
+In parallel frames the variation of $P n_cP$ is rapidly small on
+$\mathcal D$ by Proposition~\ref{prop:response}, even as $x$ passes through
+the interior spectator. Consequently
+\[
+ M=(P n_c P)|_{\ran P}\ \ge\ \tfrac1{16}\mathbf 1,\qquad
+ \dd\log\det M=\tr(M^{-1}\nabla M)=\rapid .
+\]
+
+Evaluation of one electron at $c$ leaves a zero of order at least
+three at $c$ for every remaining electron, by the pair divisibility.
+Thus the fixed operator $a_c$ maps the bundle with pins $x+Z$ into
+the primed bundle with pins $x+Z+3c$. The lower bound makes it
+injective, and both ranks are $r$. This is a holomorphic isomorphism
+on the disk because the two holomorphic subbundles lie in fixed
+ambient spaces and $a_c$ is independent of $x$. The determinant
+metric changes by the positive factor $\det M$. Hence
+\[
+ \omega'_{Z+3c}-\omega_Z
+  =\frac{i}{2\pi r}\bar\partial\partial\log\det M
+  =\dd\!\left(\frac{i}{4\pi r}(\partial-\bar\partial)\log\det M\right).
+\]
+This proves \eqref{eq:remotecontraction} with control only of the
+first derivative of the logarithm.
+\end{proof}
+
+With all spectators outside a patch, Lemmas~\ref{lem:singlepin}
+and \ref{lem:contraction} show that $\beta'-\beta$ is the differential
+of a rapidly small one-form on that patch up to a rapidly small
+two-form. Integrating against a fixed subordinate partition of unity
+and integrating by parts gives
+\[
+ \int_X(\beta'-\beta)=\rapid .
+\]
+The same holds on any fixed small disk, including the boundary term.
+Apply Lemma~\ref{lem:contraction} again with one spectator inside
+such a disk. The exterior triple can be moved to three separate
+external positions by the side estimate following
+\eqref{eq:collisionmass}. Subtracting the background integrals proves
+$m'=m+\rapid$. Subtract the two instances of \eqref{eq:massbalance}.
+The left side increases by one and the spectator count by three.
+We obtain
+\begin{equation}\label{eq:thirdmass}
+       m_{N,k}=\tfrac13+\rapid,\qquad
+       \int_X\beta_{N,k}=-N-\tfrac{g+k-1}{3}+\rapid .
+\end{equation}
+In particular the local mass has been determined as a real number.
+For two holes on a round sphere, compare Peng's analysis of
+semicircular exchange after magnetic area subtraction
+\cite[Theorem 1.1]{PengSphere}. The calibration
+\eqref{eq:calibrationfactor} also subtracts the smooth curvature
+contribution at macroscopic separations.
+
+\subsection{The half turn}\label{subsec:exchange}
+
+\begin{theorem}\label{thm:braiding}
+Consider a fixed piecewise smooth braid in a coordinate disk, with
+any remaining pins fixed outside the disk. Assume positive reference
+separation throughout the braid. Let $b$ be its signed exponent,
+normalized to $+1$ for a counterclockwise half turn of a pair.
+After dividing by \eqref{eq:calibrationfactor}, the physical Berry
+transport is
+\begin{equation}\label{eq:braidtransport}
+       \exp(i\pi b/3)\,\mathbf 1+\rapid
+\end{equation}
+in operator norm. In particular, for a simple counterclockwise
+circuit of one pin, moving a second pin from outside to inside the
+circuit multiplies the transport by $\exp(2\pi i/3)$ to rapid
+accuracy. This comparison is of scalar multiples of the respective
+identity operators and requires no identification of fibers.
+\end{theorem}
+
+\begin{proof}
+Write $\beta=\beta_{N,k}$. On the ordered disk product use the
+connection obtained by adding the scalar one-form
+$2\pi i\sum_j\operatorname{pr}_j^*\alpha$ to $\nabla$, summing over
+the moving coordinates. This divides the transport by
+\eqref{eq:calibrationfactor}. The resulting normalized trace curvature is
+\[
+ \Upsilon=\Omega_{N,k}-\sum_j\operatorname{pr}_j^*\beta,
+\]
+restricted to these coordinates. Its traceless curvature is rapidly
+small everywhere by Proposition~\ref{prop:response}, including through
+collisions. Its full curvature is rapidly small on separated families,
+by \eqref{eq:separatedpins}.
+
+On any fixed parameter disk for this connection the boundary transport
+is $\exp(2\pi i\int\Upsilon)\mathbf 1+\rapid$. Indeed choose a unitary
+frame and split its connection matrix into the scalar trace divided by
+$r$ and a traceless part. The scalar factor follows by Stokes' theorem.
+The remaining unitary connection has curvature equal to the traceless
+curvature. In radial gauge its one-form is the radial integral of that
+curvature, hence rapidly small on the boundary. This argument applies
+also to a half-disk or a square. In particular a fixed homotopy through
+separated braids with fixed endpoints changes the calibrated transport
+by a rapid error. The permutation identifications are canonical, since
+the points determine the same divisor, and the added one-form is
+symmetric.
+
+Use an oriented coordinate centered at a pair, with all other pins
+outside a small neighborhood. Parametrize a full disk of relative
+displacements by $|w|\le a$ and set
+\[
+       x_1=(1-t/2)w,\qquad x_2=-tw/2,\qquad 0\le t\le1 .
+\]
+At $t=0$ the integral of $\Upsilon$ over this disk is
+$m_{N,k}+\rapid$ by \eqref{eq:collisionmass}. It has the same value
+at $t=1$ by closedness and Stokes' theorem, since the outer cylinder
+$|w|=a$ stays separated. At $t=1$ the map $w\mapsto-w$ interchanges
+the pair. The two half-disk integrals are therefore equal as real
+numbers. Traverse the upper semicircle from $a$ to $-a$, followed
+by the diameter back to $a$. The two halves of the diameter trace
+the very same path of divisors in opposite directions. They give
+inverse transports, including the added scalar term, because the
+connection extends smoothly in the ordered variables through $w=0$
+and the common physical fiber is unchanged by the swap. Thus the
+semicircle alone, with the endpoint identification, has transport
+\[
+   \exp\!\left(2\pi i\,\tfrac12 m_{N,k}\right)\mathbf 1+\rapid
+          = e^{i\pi/3}\mathbf 1+\rapid .
+\]
+This fixes the square root by a filling through coincidence.
+
+For completeness, put the initial points on a line by a fixed
+collision-free path and project a generic representative of the braid
+onto this line. Between crossings, configurations with a given strict
+order of projected coordinates in a round disk form a convex set.
+Each simple crossing gives an adjacent positive or negative half
+turn, conjugated by paths to a small disk around the pair. This is
+the usual generation of the disk braid group. Only finitely many
+fixed paths and homotopies are required, and compactness gives
+positive separation on each. Conjugation preserves the scalar to the
+same accuracy and the errors add in norm. This proves
+\eqref{eq:braidtransport}. The exponent also equals the winding
+of $\prod_{i<j}(x_i-x_j)^2$ among the mobile points in oriented
+disk coordinates. A circuit about one further stationary point in
+the disk adds two, while the calibration of the moving strand is
+unchanged, proving the last assertion.
+\end{proof}
+
+\section{The charge of one pin}\label{sec:charge}
+
+The electron contraction also measures the charge directly. We use a
+reference state at the same magnetic field and particle number to
+cancel the smooth background, which can depend on geometry.
+
+\begin{corollary}\label{cor:charge}
+Let $k\ge1$ be fixed. In a fixed reference disk $\mathcal D$ put one
+pin $x$ and put the remaining $k-1$ pins $Z$ outside. Move $x$ to
+an exterior point $x'$. Assume positive reference separation between
+distinct pins and from the boundary at both endpoints. For arbitrary
+normalized ground states in the indicated fibers,
+\[
+ \big\langle\mathcal N_{\mathcal D}\big\rangle_{x'+Z}
+  -\big\langle\mathcal N_{\mathcal D}\big\rangle_{x+Z}
+       =\tfrac13+\rapid,\qquad
+ \mathcal N_{\mathcal D}=\dd\Gamma(B\mathbf1_{\mathcal D}B).
+\]
+Thus the pin carries excess charge $+e/3$ to the stated accuracy for
+electron charge $-e$.
+\end{corollary}
+
+\begin{proof}
+As in Lemma~\ref{lem:contraction}, let $n_y$ denote occupation of the
+normalized evaluation vector at $y$. Write $P_D$ for the ground
+projection with divisor $D$ and put
+\[
+ \rho_D(y)= B(y,y)\,\tr(P_D n_y P_D)/r .
+\]
+Integration against $\dd\mu$ on $X$ gives $N$. Integration on
+$\mathcal D$ gives the normalized ground trace of
+$\mathcal N_{\mathcal D}$ by the evaluation resolution. This operator
+is bounded even on the ambient Fock space since $B\mathbf1_{\mathcal D}B$
+is a positive contraction of rank at most $\dim U$. On the lowest level
+it gives the compression of ordinary spatial particle number.
+The normalized trace can be replaced by the expectation in any
+normalized ground vector with rapid error, pointwise and after
+integration. Indeed the occupation is local up to rapid tails, so
+Proposition~\ref{prop:protection} applies after truncation, and the
+area costs only $O(L^2)$.
+
+We first record neutral clustering for two such occupations at fixed
+positive reference distance. Put $P=P_D$ and use $\mathcal H$ from
+\eqref{eq:ambient}. Take a smooth cutoff $\chi$ equal to zero below
+$\delta/2$ and one above $\delta$, for the fixed-sector gap $\delta$.
+Choose $f$ with
+$\int f(t)e^{it\omega}\dd t=\chi(\omega)/\omega$, extended by zero
+at $\omega=0$. This multiplier belongs to $L^2$ and all its positive
+order derivatives to $L^1$. Consequently $f$ is locally integrable by
+Plancherel and has rapid tails by integration by parts. The operator
+\[
+ C_y=\int f(t)e^{it\mathcal H}[\mathcal H,n_y]
+                         e^{-it\mathcal H}\dd t
+\]
+is local of bounded strength at $y$ by the interaction sum and
+propagation estimates of Lemma~\ref{lem:flow}. The commutator input
+has this property by summing the rapidly decaying commutators over
+centers. The input preserves charge. The spectral theorem in the
+$N$-particle sector gives $C_y P=(1-P)n_yP$ and $PC_y=0$.
+Thus for $c$ remote from $y$,
+\begin{equation}\label{eq:neutralcluster}
+       P n_c(1-P)n_yP=P[n_c,C_y]P=\rapid .
+\end{equation}
+
+At fixed $D$, take $c$ outside any prescribed sufficiently small disk
+and remote from $D$ with $M=P n_c P|_{\ran P}\ge \mathbf1/16$,
+as in the averaging argument of Lemma~\ref{lem:contraction}.
+This only uses one configuration and works for $k=1$.
+In the primed sector $(N-1,k+3)$ the map $a_c M^{-1/2}$ is unitary
+from the old fiber onto the new fiber with pins $D+3c$.
+The fermionic relations give
+$a_c^*n_ya_c=n_c n_y+\rapid$ for $y$ remote from $c$,
+since the two evaluation vectors have rapidly small overlap.
+Using \eqref{eq:neutralcluster} and cyclicity of trace gives
+\begin{equation}\label{eq:chargedensity}
+    \rho'_{D+3c}(y)=\rho_D(y)+\rapid
+\end{equation}
+uniformly there. In particular this holds throughout the small disk.
+
+For each $y$, define a background $\rho^0(y)$ using configurations
+with all pins remote from $y$. Any two such choices agree up to
+$\rapid$ by the remote derivative bound of
+Proposition~\ref{prop:response}, moving the pins separately outside
+a smaller disk about $y$. Use finitely many local reference choices
+and a partition of unity. The same argument compares configurations
+with one fixed pin near $y$ and all other pins remote, even allowing
+a remote triple. Applying \eqref{eq:chargedensity} with all pins
+remote and choosing $c$ also away from $y$ gives
+$\rho^{0\prime}=\rho^0+\rapid$ on $X$.
+
+For an isolated pin at $x$, let $d(x)$ be the integral of
+$\rho^0-\rho_{x+Z}$ over a sufficiently small disk around $x$
+containing no other pins. It is independent to rapid accuracy of
+the disk and of the remote spectators by the same argument. Comparing
+two configurations with just this pin moved between two separated
+locations, take the remaining pins away from both. Integrate over
+$X$, isolating each of the pin positions by disjoint disks.
+The total is unchanged and the contributions near the common pins
+agree up to rapid errors. Hence $d(x)$ is independent of $x$ to rapid
+accuracy, say $d$. Close locations can be compared through a third
+remote one. All comparisons can use a fixed finite choice of small
+disks and uniformly bounded paths away from the test points.
+We obtain
+\[
+ \int_X \rho^0\,\dd\mu=N+k d+\rapid .
+\]
+The identical construction gives $d'$ in the primed sector.
+Apply \eqref{eq:chargedensity} on a small disk containing one pin
+and choose $c$ remote. The exterior triple can be separated there
+without changing the density on the test disk to the stated accuracy,
+so $d'=d+\rapid$. Subtracting the displayed identity from its primed
+version now gives $0=-1+3d+\rapid$. Finally the disk in the statement
+can be larger than the test disk, since the two densities agree to
+rapid accuracy on the rest of it.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\begin{thebibliography}{99}
+
+\bibitem{ASW1984}
+D.~Arovas, J.~R.~Schrieffer, and F.~Wilczek,
+\emph{Fractional statistics and the quantum Hall effect},
+Phys.\ Rev.\ Lett.\ \textbf{53} (1984), 722--723,
+\href{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.53.722}{doi:10.1103/PhysRevLett.53.722}
+
+\bibitem{BMNSflow}
+S.~Bachmann, S.~Michalakis, B.~Nachtergaele, and R.~Sims,
+\emph{Automorphic equivalence within gapped phases of quantum lattice systems},
+Comm.\ Math.\ Phys.\ \textbf{309} (2012), 835--871,
+\href{https://arxiv.org/abs/1102.0842v2}{arXiv:1102.0842v2}
+
+\bibitem{DKpins}
+F.~Dupont and S.~Klevtsov,
+\emph{Chern classes of Laughlin bundles on the quasihole moduli space},
+\href{https://arxiv.org/abs/2605.18089v2}{arXiv:2605.18089v2} (2026).
+
+\bibitem{Eum}
+K.~Eum,
+\emph{Moore--Read construction and explicit monodromies of Laughlin states on
+Riemann surfaces},
+\href{https://arxiv.org/abs/2608.19619v2}{arXiv:2608.19619v2} (2026).
+
+\bibitem{GaoSphere}
+Q.~Gao,
+\emph{Improving the lower bound on the Laughlin gap: An SDP search},
+\href{https://arxiv.org/abs/2610.12700}{arXiv:2610.12700} (2026).
+
+\bibitem{GoelDisordered}
+D.~Goel,
+\emph{Laughlin's (1983) one-third fractional quantum Hall phase holds in
+disordered continua},
+\href{https://hexagonmath.org/2612.02446}{Hexagon 2612.02446} /
+\href{https://doi.org/10.5281/zenodo.25250138}{doi:10.5281/zenodo.25250138} (2026).
+
+\bibitem{GuTorus}
+J.~Gu,
+\emph{The Laughlin gap on rectangular tori and infinite cylinders},
+preprint (December 17, 2026, rev.\ 11),
+\url{https://gjf-web.github.io/Jinfu-Gu-Research/papers/laughlin-torus-gap-integrated-20261217-v11.pdf}
+
+\bibitem{Haldane1983}
+F.~D.~M.~Haldane,
+\emph{Fractional quantization of the Hall effect: A hierarchy of incompressible
+quantum fluid states},
+Phys.\ Rev.\ Lett.\ \textbf{51} (1983), 605--608,
+\href{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.51.605}{doi:10.1103/PhysRevLett.51.605}
+
+\bibitem{HouTorus}
+X.-J.~Hou,
+\emph{Uniform Laughlin gaps on large flat tori from finite Fock-space certificates},
+preprint (October 16, 2026),
+\url{https://github.com/certainpineapple/Laughlin-torus-gap/tree/22144aa114af547e6b9e17403346f372244bdfff}
+
+\bibitem{KZbundle}
+S.~Klevtsov and D.~Zvonkine,
+\emph{The Chern character of the Laughlin vector bundle in the
+Fractional Quantum Hall Effect},
+\href{https://arxiv.org/abs/2506.20363v1}{arXiv:2506.20363v1} (2025).
+
+\bibitem{Laughlin1983}
+R.~B.~Laughlin,
+\emph{Anomalous quantum Hall effect: An incompressible quantum fluid with
+fractionally charged excitations},
+Phys.\ Rev.\ Lett.\ \textbf{50} (1983), 1395--1398,
+\href{https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.50.1395}{doi:10.1103/PhysRevLett.50.1395}
+
+\bibitem{thin}
+M.~Lemm, B.~Nachtergaele, S.~Schraven, S.~Warzel, and A.~Young,
+\emph{The neutral gap and topological triviality of the Laughlin state
+on a thin torus},
+\href{https://arxiv.org/abs/2612.19449v1}{arXiv:2612.19449v1} (2026).
+
+\bibitem{gap}
+OpenAI,
+\emph{A Fock-space inequality and the Laughlin spectral gap},
+September 24, 2026,
+\href{https://github.com/openai/math/tree/main/preprints/A-Fock-space-inequality-and-the-Laughlin-spectral-gap-September-24-2026}{Preprint and supporting files}
+
+\bibitem{PengSphere}
+X.~Peng,
+\emph{Fractional charge and gapped exchange of two Laughlin quasiholes on the sphere},
+\href{https://hexagonmath.org/2612.02462v1}{Hexagon 2612.02462v1} (2026).
+
+\bibitem{ScheerKhalaf}
+M.~G.~Scheer and E.~Khalaf,
+\emph{A hierarchy of exact lower bounds on the Laughlin spectral gap},
+\href{https://arxiv.org/abs/2610.18854}{arXiv:2610.18854} (2026).
+
+\end{thebibliography}
+
+\end{document}
