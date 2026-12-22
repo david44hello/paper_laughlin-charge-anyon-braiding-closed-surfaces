@@ -1,0 +1,24 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "LaughlinSurface.magnetic_gap",
+    "LaughlinSurface.eventual_gap",
+    "LaughlinBerry.pins_gap",
+    "LaughlinBerry.state_bundle",
+    "LaughlinBerry.protection",
+    "LaughlinBerry.response",
+    "LaughlinBerry.flux_loops",
+    "LaughlinBerry.flux_irreducible",
+    "LaughlinBerry.braiding",
+    "LaughlinBerry.circuit",
+    "LaughlinBerry.charge"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

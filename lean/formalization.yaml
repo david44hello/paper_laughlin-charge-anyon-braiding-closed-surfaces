@@ -1,0 +1,277 @@
+version: v0.4
+project:
+  name: >-
+    Fractional charge, exchange statistics and spectral gaps for the Laughlin state on closed surfaces
+  description: >-
+    Eleven compared theorems on electrons in the lowest Landau level on a closed surface of any
+    genus, with the first Haldane pseudopotential as interaction and k point pins. (1) A spectral
+    gap for magnetic lines and all L >= L_0, where L_0 depends on a bound for the geometry and on the
+    number of pins: H^2 >= H/25 without pins, and a positive constant with any fixed number of pins. For
+    auxiliary metrics of bounded geometry H^2 >= H/25 holds eventually along each sequence in which L
+    goes to infinity and the curvature ratio tends to one uniformly. (2) On a
+    surface of area 2 pi that is dilated by L, at one-third filling, L^2 = 3 (N + g - 1) + k with
+    N > 2g - 1, the ground spaces form a bundle of rank 3^g over the fluxes
+    and the pins, with an explicit Chern character. (3) At this filling, for L to infinity and up to
+    errors smaller than every power of 1/L: bounded measurements in a compact part of a disc act as
+    scalars, the curvature over the fluxes gives the Hall response 1/3, two flux loops commute up to the
+    factor exp(2 pi i/3 * integral of b wedge b'), a braid of pins in a disc with exponent b and all
+    other pins outside acts as exp(i pi b/3) after calibration with a single pin, and moving one pin
+    from a compact part of the interior of a region to a compact part of its exterior, with the other
+    pins in a compact part of the exterior and away from the end point, adds 1/3 to the expected number
+    of electrons in the region. For large L the flux loops act
+    irreducibly. The gap theorems have no outside result as a hypothesis. For (2) and (3) two published
+    results are hypotheses: the theorem of Klevtsov and Zvonkine on the Laughlin bundle over the torus
+    of fluxes (for N > 2g - 1: its rank, smoothness and Chern character for p = 0, and no Laughlin
+    states for p = -1 and N > g), and, for (3) only, the uniformization of surfaces of genus one. Every
+    other step of the proofs is proved in the library, also the L^2 estimate for dbar on a compact
+    Riemann surface.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.str-el]
+  msc2020: [81V70, 81Q10, 81Q70, 82B10]
+sources:
+- title: "Laughlin's One-Third Electron Charge and Anyon Braiding Proven Across Closed Surfaces"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25442593"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25442593
+  relationship: formalizes
+  note: >-
+    Preprint, December 20, 2026. Section, theorem and equation numbers are those of version 1. The
+    formalization covers Theorems 3.1, 5.1 and 9.3, Propositions 6.1, 8.1 and 8.2, and Corollary 10.1.
+- title: "The Chern character of the Laughlin vector bundle in the Fractional Quantum Hall Effect"
+  authors: [Semyon Klevtsov, Dimitri Zvonkine]
+  id: "arXiv:2506.20363"
+  type: paper
+  location: https://arxiv.org/abs/2506.20363
+  relationship: other
+  note: >-
+    Theorems 1 and 2 for the exponent b = 3, with p = 0 and p = -1. This is the hypothesis
+    KlevtsovZvonkine.
+- title: "Complex Analytic and Differential Geometry"
+  authors: [Jean-Pierre Demailly]
+  id: "https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf"
+  type: other
+  location: https://www-fourier.univ-grenoble-alpes.fr/~demailly/manuscripts/agbook.pdf
+  relationship: background
+  note: >-
+    Chapter VIII, Theorem 4.5 with Remarks 4.6 and 4.8: the L^2 estimate for dbar. The library proves
+    it for a line on a compact Riemann surface (DbarL2Estimate).
+- title: "Lectures on Riemann Surfaces"
+  authors: [Otto Forster]
+  id: "10.1007/978-1-4612-5961-9"
+  type: book
+  location: https://doi.org/10.1007/978-1-4612-5961-9
+  relationship: other
+  note: >-
+    Theorem 21.10. This is the hypothesis TorusUniformization.
+- title: "A Fock-space inequality and the Laughlin spectral gap"
+  authors: [OpenAI]
+  id: "https://github.com/openai/math"
+  type: other
+  location: https://github.com/openai/math/tree/main/preprints/A-Fock-space-inequality-and-the-Laughlin-spectral-gap-September-24-2026
+  relationship: background
+  note: >-
+    The strategy of positive squares and the finite arithmetic certificate for the planar gap. The
+    inequality is proved again in this library, in the form that surfaces need.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Fractional charge, exchange statistics and spectral gaps for the Laughlin state on closed surfaces
+  abstract: >-
+    Machine-checked proofs of a spectral gap for magnetic lines, for all large L, for the first Haldane
+    pseudopotential on closed surfaces of any genus with any fixed number of pins, and, from two cited
+    results, at one-third filling, up to errors smaller than every power of 1/L, of the topological protection of
+    the 3^g ground states, of the one-third Hall response, of the exchange phase exp(i pi/3) of two
+    quasiholes after calibration with a single one, and of their charge of one third of an electron.
+status:
+  completeness: complete
+  scope: >-
+    The eleven compared theorems state Theorems 3.1, 5.1 and 9.3, Propositions 6.1, 8.1 and 8.2, the
+    irreducibility of the flux loops from Section 8, and Corollary 10.1. The three gap theorems take no
+    cited result as a hypothesis, state_bundle takes KlevtsovZvonkine, and the other seven take
+    KlevtsovZvonkine and TorusUniformization.
+    RegistryChallenge.lean has eleven open proofs, one for each compared theorem. No other file has open
+    proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: Written with the help of AI.
+fidelity:
+  divergences: >-
+    A surface is given by its complex structure and a compatible metric, and a magnetic line by a
+    holomorphic line with a Hermitian metric. The passage from an oriented Riemannian surface with a
+    unitary connection, by isothermal coordinates and local holomorphic frames, is standard and not
+    formalized. From Section 6 on a surface comes with a symplectic basis of closed one-forms, which
+    defines its genus. That every closed surface has one is standard and not proved. In Theorem 3.1
+    for magnetic lines and in Theorem 5.1 the constants depend on the surface only through a bound for
+    its geometry. For auxiliary metrics the bound of Theorem 3.1 holds eventually along each sequence of
+    bounded geometry in which L goes to infinity and the curvature ratio tends to one uniformly, as in
+    the paper. In Propositions 8.1
+    and 8.2, Theorem 9.3 and Corollary 10.1 the constants are uniform over the metrics of area 2 pi in
+    one conformal class
+    whose geometry is bounded by a number A and that are comparable with a reference metric up to the
+    factor A. That a compact family of metrics whose complex structure moves has common constants is not
+    formalized. In Proposition 6.1 the Chern character is tested on all product cycles, and the descent
+    to the symmetric product of the surface is stated for fixed flux. The theorems speak about the
+    projected connection and not about a finite driving time. WHAT_TO_READ.md lists the places where a
+    proof differs from the paper.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: >-
+    The statements were compared with the paper, and the proofs were checked with Lean's kernel
+    and lake comparator.
+alignment:
+  statements:
+  - source: "Theorem 3.1 (magnetic lines)"
+    lean: LaughlinSurface.magnetic_gap
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      H^2 >= H/25 on the whole Fock space for all L >= L_0, in every representation of the
+      anticommutation relations. The threshold L_0 depends only on the bound A for the geometry of
+      the surface, so it is uniform in the surface, the line and the flat twists.
+  - source: "Theorem 3.1 (auxiliary metrics)"
+    lean: LaughlinSurface.eventual_gap
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For surfaces with geometry bounded by one number A: if L goes to infinity and the curvature
+      divided by the physical area form tends to one uniformly, then H^2 >= H/25 holds eventually.
+  - source: "Theorem 5.1"
+    lean: LaughlinBerry.pins_gap
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      One gamma > 0 and one L_0, which depend on A, on the number k of pins and on the separation s.
+      H_D^2 >= gamma H_D for all divisors D of degree k and all magnetic lines. For points at
+      pairwise physical distance at least s the normalized evaluation vectors exist, and the same
+      holds for the sum of their occupations in place of dGamma(Pi_D). The distance is the
+      Riemannian distance of the physical metric.
+  - source: "Proposition 6.1"
+    lean: LaughlinBerry.state_bundle
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the theorem of Klevtsov and Zvonkine (KlevtsovZvonkine). At the filling L^2 = 3 (N + g -
+      1) + k, for N > 2g - 1 and every number k of pins: the rank 3^g for all fluxes and divisors,
+      smoothness in the period coordinates of the flux and the ordered pins through collisions,
+      local holomorphic frames at fixed flux that depend only on the divisor, the Chern connection,
+      the Chern character on all product cycles, the integral -N - g/3 for one pin, and
+      exp(-theta/3) over the flux torus.
+  - source: "Proposition 8.1"
+    lean: LaughlinBerry.protection
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the theorem of Klevtsov and Zvonkine (KlevtsovZvonkine) and the uniformization of
+      surfaces of genus one (TorusUniformization). At the filling L^2 = 3 (N + g - 1) + k and for L
+      >= L_0: for every compact subset of a coordinate disc and every measurement in it, the
+      compression to the ground space is its normalized trace up to C/L^m times its norm, for every
+      m. The constants are uniform in the metric, for metrics in the conformal class of the
+      reference surface with geometry bounded by A and comparable with the reference metric up to
+      the factor A, and in the line, the flux and the pins.
+  - source: "Proposition 8.2 (curvature)"
+    lean: LaughlinBerry.response
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the theorem of Klevtsov and Zvonkine (KlevtsovZvonkine) and the uniformization of
+      surfaces of genus one (TorusUniformization). At the filling L^2 = 3 (N + g - 1) + k and for L
+      >= L_0: the ground projection is smooth in the fluxes and the pins, and up to C/L^m for every
+      m the curvature F is a scalar for all pairs of directions, also where pins coincide. For two
+      fluxes (i/2 pi) F is -(1/3) times the integral of b wedge b'. The curvature of two pins in
+      disjoint compact sets vanishes, and so does the covariant derivative of P n_c P when a pin
+      moves in a compact set that does not contain c. The constants are uniform in the metric, for
+      metrics in the conformal class of the reference surface with geometry bounded by A and
+      comparable with the reference metric up to the factor A, and in the line, the flux and the
+      pins.
+  - source: "Proposition 8.2 (flux loops)"
+    lean: LaughlinBerry.flux_loops
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the theorem of Klevtsov and Zvonkine (KlevtsovZvonkine) and the uniformization of
+      surfaces of genus one (TorusUniformization). At the filling L^2 = 3 (N + g - 1) + k and for L
+      >= L_0: U_b U_b' = exp(2 pi i/3 * integral of b wedge b') U_b' U_b up to C/L^m, for all closed
+      forms with integral periods. The constants are uniform in the metric, for metrics in the
+      conformal class of the reference surface with geometry bounded by A and comparable with the
+      reference metric up to the factor A, and in the line, the flux and the pins.
+  - source: "Section 8 (irreducibility)"
+    lean: LaughlinBerry.flux_irreducible
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the theorem of Klevtsov and Zvonkine (KlevtsovZvonkine) and the uniformization of
+      surfaces of genus one (TorusUniformization). At the filling L^2 = 3 (N + g - 1) + k and for L
+      >= L_0: a subspace of the ground space that the transports around all loops of the symplectic
+      basis preserve is zero or the whole ground space. The threshold L_0 is uniform in the metric,
+      as in the rows above, and in the line, the flux and the pins.
+  - source: "Theorem 9.3 (braids)"
+    lean: LaughlinBerry.braiding
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the theorem of Klevtsov and Zvonkine (KlevtsovZvonkine) and the uniformization of
+      surfaces of genus one (TorusUniformization). At the filling L^2 = 3 (N + g - 1) + k and for L
+      >= L_0: for a fixed braid of n of the k pins in a coordinate disc, with exponent b and all
+      other pins at rest outside of the disc, the transport is exp(i pi b/3) times the factor of the
+      single-pin calibration, up to C/L^m. The calibration exists and may use any places of the
+      other pins outside of the disc. The constants are uniform in the metric, for metrics in the
+      conformal class of the reference surface with geometry bounded by A and comparable with the
+      reference metric up to the factor A, and in the line, the flux and the pins.
+  - source: "Theorem 9.3 (circuit)"
+    lean: LaughlinBerry.circuit
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the theorem of Klevtsov and Zvonkine (KlevtsovZvonkine) and the uniformization of
+      surfaces of genus one (TorusUniformization). At the filling L^2 = 3 (N + g - 1) + k and for L
+      >= L_0: one pin runs along a closed path in a coordinate disc, a second pin rests in the disc,
+      and all other pins rest outside of it. If the winding number around the second pin is larger
+      by one, the scalar of the transport is multiplied by exp(2 pi i/3), up to C/L^m. The constants
+      are uniform in the metric, for metrics in the conformal class of the reference surface with
+      geometry bounded by A and comparable with the reference metric up to the factor A, and in the
+      line, the flux and the pins.
+  - source: "Corollary 10.1"
+    lean: LaughlinBerry.charge
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Given the theorem of Klevtsov and Zvonkine (KlevtsovZvonkine) and the uniformization of
+      surfaces of genus one (TorusUniformization). At the filling L^2 = 3 (N + g - 1) + k and for L
+      >= L_0: if one pin moves from the interior of a measurable set Z to its exterior, the expected
+      number of electrons in Z grows by 1/3, up to C/L^m, in any normalized ground states. All pins
+      stay in fixed compact sets, the other pins in the exterior of Z, and the moving pin stays away
+      from them. The constants are uniform in the metric, for metrics in the conformal class of the
+      reference surface with geometry bounded by A and comparable with the reference metric up to
+      the factor A, and in the line, the flux and the pins.
+acknowledgements: >-
+  Uses Mathlib v4.35.0, in particular complex manifolds, the Laplacian in the plane, the Bochner
+  integral, L^p spaces, exterior algebras and adjoint operators.
