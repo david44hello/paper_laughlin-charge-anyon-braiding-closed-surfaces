@@ -4,6 +4,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,xurl}
 \usepackage[margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 
 \hypersetup{
@@ -39,6 +42,8 @@
 \DeclareMathOperator{\supp}{supp}
 \DeclareMathOperator{\spec}{spec}
 \setlength{\emergencystretch}{2em}
+\dimen\footins=9.2in
+\raggedbottom
 
 \title[Laughlin Fractional Charge and Anyon Braiding]{Laughlin's One-Third Electron Charge and Anyon Braiding Proven Across Closed Surfaces}
 \author{Dave Goel}
@@ -51,36 +56,39 @@
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25442593}{First version: December 20, 2026.}\footnotemark[1]\quad This version: December 20, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25442593}{December 20, 2026, 07:36 UTC}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/XCJSM.FKMAO}{mathpreprints.org/XCJSM.FKMAO}
 \end{center}
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
 We derive the fractional charge and exchange statistics of Laughlin quasiholes
 from a gapped continuum electron Hamiltonian on closed oriented surfaces of
-arbitrary fixed genus. We prove a uniform spectral gap (at least $1/25$ for the
-unpinned normalized pair interaction) for the full first Haldane
-pseudopotential in the fermionic lowest Landau level, together with a uniform
-positive gap for any fixed number of point pins along separated braids. At
-one-third filling, the $3^g$ ground states on a surface of genus $g$ are
-indistinguishable by bounded measurements in a macroscopic disk. The physical
-Berry connection gives the one-third Hall response at every flux and the
-irreducible projective finite Heisenberg algebra of flux insertions. Moving one
-pin into a disk removes one third of an electron in expectation. After
-calibration by single-pin motion, a counterclockwise exchange acts by
-$e^{i\pi/3}$ ($+60^\circ$) and a full winding by $e^{2\pi i/3}$
-($+120^\circ$), with errors decaying faster than every inverse power of the
-linear size for fixed separated paths. The proof combines a local transfer of a
-spherical positivity certificate, vector-bundle curvature identities, and a
-fixed-field comparison of states differing by one electron and three holes,
-requiring no screening assumption.\footnotemark[2]\textsuperscript{,}\footnotemark[3]
+arbitrary fixed genus. We prove, for all sufficiently large linear size $L$, a
+uniform spectral gap (at least $1/25$ for the unpinned normalized pair
+interaction) for the full first Haldane pseudopotential in the fermionic lowest
+Landau level, together with a uniform positive gap for any fixed number of point
+pins along separated braids. At one-third filling, using the rank and Chern
+character of the Laughlin bundle from Klevtsov and Zvonkine, the $3^g$ ground
+states on a surface of genus $g$ are indistinguishable by bounded measurements
+in a macroscopic disk, the physical Berry connection gives the one-third Hall
+response at every flux and the irreducible projective finite Heisenberg algebra
+of flux insertions, and moving one pin into a disk (with the other pins outside
+the disk) removes one third of an electron in expectation. After calibration by
+single-pin motion with the other pins outside the disk, a counterclockwise
+exchange acts by $e^{i\pi/3}$ ($+60^\circ$) and a full winding by $e^{2\pi i/3}$
+($+120^\circ$). All of these protection, Hall-response, flux-algebra, charge,
+and braiding statements hold up to errors decaying faster than every inverse
+power of $L$ for fixed separated configurations and paths. The proof combines a
+local transfer of a spherical positivity certificate, vector-bundle curvature
+identities, and a fixed-field comparison of states differing by one electron
+and three holes, requiring no screening assumption.\footnotemark[2]
 \end{abstract}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_laughlin-charge-anyon-braiding-closed-surfaces/tree/main/timestamps}{timestamp proofs} on GitHub):
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/XCJSM.FKMAO}{mathpreprints.org/XCJSM.FKMAO} and \href{https://github.com/david44hello/paper_laughlin-charge-anyon-braiding-closed-surfaces/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-20, 07:36 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25442593}{doi:10.5281/zenodo.25442593} (latest version at \href{https://doi.org/10.5281/zenodo.25442592}{doi:10.5281/zenodo.25442592}); GitHub (tag \texttt{v1}): \allowbreak\url{https://github.com/david44hello/paper_laughlin-charge-anyon-braiding-closed-surfaces/tree/v1}
+\item \textbf{2026-12-20, 07:36 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25442593}{doi:10.5281/zenodo.25442593} (latest \href{https://doi.org/10.5281/zenodo.25442592}{25442592}) \textperiodcentered{} \href{https://github.com/david44hello/paper_laughlin-charge-anyon-braiding-closed-surfaces/tree/v1}{GitHub v1}
+\item \textbf{2026-12-23, 07:25 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25554460}{doi:10.5281/zenodo.25554460} \textperiodcentered{} \href{https://github.com/david44hello/paper_laughlin-charge-anyon-braiding-closed-surfaces/tree/v2}{GitHub v2}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
-\footnotetext[3]{Polished version of paper forthcoming.}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_laughlin-charge-anyon-braiding-closed-surfaces/tree/v2/lean} (Theorems~\ref{thm:gap}, \ref{thm:pins}, and~\ref{thm:braiding}, Propositions~\ref{prop:statebundle}, \ref{prop:protection}, and~\ref{prop:response}, Corollary~\ref{cor:charge}, and the irreducible action of the flux loops in Section~\ref{sec:protection}, stated as eleven theorems and checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry: \url{https://palomar-registry.org/entry?id=PALOMAR-2026-12-23-000074&version=1}). They are proved using only Lean's three standard axioms. Theorems~\ref{thm:gap} and~\ref{thm:pins} assume no outside result: the $L^2$ estimate for $\bar\partial$ that they use (Demailly~\cite{Demailly}, Chapter~VIII, Theorem~4.5) is proved in Lean on compact Riemann surfaces. The other results are proved from two published results that are taken as hypotheses: Theorems~1 and~2 of Klevtsov and Zvonkine~\cite{KZbundle} for the exponent~$3$, and, from Section~\ref{sec:protection} on, the uniformization of surfaces of genus one (Forster, \emph{Lectures on Riemann Surfaces}, Theorem~21.10). No step of the paper is assumed. The lemmas are steps of the proofs, and Lean proves what it needs of them in versions of its own. In Theorem~\ref{thm:gap} for magnetic lines and in Theorem~\ref{thm:pins} the constants depend on the surface only through a bound for its geometry. In Propositions~\ref{prop:protection} and~\ref{prop:response}, Theorem~\ref{thm:braiding}, and Corollary~\ref{cor:charge} the constants are uniform over the metrics of one conformal class that have bounded geometry and are comparable with a fixed metric of the class, for example over every compact smooth family. That a compact family of metrics whose complex structure moves has common constants is not formalized. In Proposition~\ref{prop:statebundle} the Chern character is tested on product cycles, and the descent to the symmetric product is stated for fixed flux. Isothermal coordinates, local holomorphic frames, the Riemann mapping theorem, and the existence of a symplectic basis of closed one-forms are standard and are not proved in Lean.}
 
 \section{Introduction}
 
@@ -195,7 +203,9 @@ Let $X$ be a connected closed oriented Riemannian surface of genus $g$ and area
 $2\pi$, with its induced complex structure. Multiply the metric by $L^2=Q$,
 a positive integer, and denote physical area by $\dd A$ and physical
 distance by $d$. Put $\dd\mu=\dd A/(2\pi)$. We allow the reference metric
-to vary in a compact smooth family. A magnetic line bundle $\mathcal L$
+to vary in a compact smooth family (when the complex structure moves across
+the family, local isothermal coordinates depend smoothly on the metric by
+the Ahlfors--Bers theorem \cite{AhlforsBers}). A magnetic line bundle $\mathcal L$
 has unitary curvature $-i\,\dd A$. Its holomorphic structure is the
 $(0,1)$ part of its connection. Flat unitary twists are always allowed.
 Write $K_X$ for the canonical line and use the Hermitian convention in which
@@ -305,7 +315,7 @@ orthonormal within its space, uniformly in the point.
 \begin{proof}
 Here are details to make the uniformity in the auxiliary metrics explicit.
 The integrated Bochner--Kodaira identity on bundle-valued $(0,1)$-forms
-gives $\|\bar\partial^* u\|^2\ge c\|u\|^2$ with $c>0$ independent of
+\cite[Chapter~VIII, Theorem~4.5 with Remarks~4.6 and~4.8]{Demailly} gives $\|\bar\partial^* u\|^2\ge c\|u\|^2$ with $c>0$ independent of
 the surface in the sequence for all sufficiently large $L$. Indeed,
 identify these forms with $(1,1)$-forms with the additional factor
 $K_X^{-1}$. The curvature of the twisting line in that identity is at
@@ -1424,8 +1434,10 @@ by the trace variation bound and the periods in \eqref{eq:statech}.
 Thus \eqref{eq:weylloop} holds to $O_{c_*}(L^{-1})$, improving
 $\lambda(U)$ to at least $2c_*$ at large $L$.
 
-For $g=1$ deform the flat reference metric smoothly to the given
-metric at fixed area, using the same closed basis forms. Choose
+For $g=1$, by uniformization, choose the flat reference metric conformal to
+the given metric and deform it smoothly to the given metric at fixed area
+within that conformal class (so the complex structure does not move), using
+the same closed basis forms. Choose
 connections continuously along this path by taking primitives of
 the differences of the area forms multiplied by $-iQ$. The ground
 projections and transport are continuous for fixed $L$ by the gap
@@ -1433,9 +1445,11 @@ and smooth dependence of the one-particle projectors (identify
 the spaces by the volume densities). All constants above are
 uniform on this compact path. Hence $\lambda(U)$ cannot first reach
 $c_*$, by the improvement just proved. The argument is uniform in
-the base flux and the pins. For compact families one may use
+the base flux and the pins. For compact families one may instead use
 normalized convex interpolation with a fixed flat metric on the
-same torus. For $g\ge2$ the initial bound already follows from
+same torus. There the complex structure may move, and local
+isothermal coordinates depend smoothly on the metric, as in
+Section~\ref{sec:model}. For $g\ge2$ the initial bound already follows from
 \eqref{eq:approxM} and the variance argument.
 
 \begin{proof}[Conclusion of the proof of Proposition~\ref{prop:protection}]
@@ -1893,9 +1907,14 @@ rapid accuracy on the rest of it.
 \end{proof}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
+
+\bibitem{AhlforsBers}
+L.~Ahlfors and L.~Bers,
+\emph{Riemann's mapping theorem for variable metrics},
+Ann.\ of Math.\ (2) \textbf{72} (1960), 385--404.
 
 \bibitem{ASW1984}
 D.~Arovas, J.~R.~Schrieffer, and F.~Wilczek,
@@ -1908,6 +1927,11 @@ S.~Bachmann, S.~Michalakis, B.~Nachtergaele, and R.~Sims,
 \emph{Automorphic equivalence within gapped phases of quantum lattice systems},
 Comm.\ Math.\ Phys.\ \textbf{309} (2012), 835--871,
 \href{https://arxiv.org/abs/1102.0842v2}{arXiv:1102.0842v2}
+
+\bibitem{Demailly}
+J.-P.~Demailly,
+\emph{Complex Analytic and Differential Geometry},
+Universit\'e de Grenoble~I, 2012.
 
 \bibitem{DKpins}
 F.~Dupont and S.~Klevtsov,
