@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 07:25:29 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: 5bc7393216b718cfe96c249198026bc0624be0f82a13091f98ce87e846490eea
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 07:25:26 UTC (signed by DigiCert, serial 0x734182E691522A66FB00394DDF5D34DE; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 07:25 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981286 at 2026-12-23 07:28:20 UTC (block hash 00000000000000000001c6302dbea0ebc2c660873691f2fa274e29ba70a11624; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -164,8 +164,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 5bc7393216b718cfe96c249198026bc0624be0f82a13091f98ce87e846490eea) at 2026-12-23 07:25:26 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): laughlin_charge_anyon_braiding_closed_surfaces_v2.pdf.tsr certifies laughlin_charge_anyon_braiding_closed_surfaces_v2.pdf (SHA-256 422a1d0b7cbbc6d8da0706b117ef40dbdc7ec37edbdb9c5af616d7c7191950a0) at 2026-12-23 07:25:26 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 5bc7393216b718cfe96c249198026bc0624be0f82a13091f98ce87e846490eea) — Pending Bitcoin confirmation — submitted 2026-12-23 07:25 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): laughlin_charge_anyon_braiding_closed_surfaces_v2.pdf.ots certifies laughlin_charge_anyon_braiding_closed_surfaces_v2.pdf (SHA-256 422a1d0b7cbbc6d8da0706b117ef40dbdc7ec37edbdb9c5af616d7c7191950a0) — Pending Bitcoin confirmation — submitted 2026-12-23 07:25 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 5bc7393216b718cfe96c249198026bc0624be0f82a13091f98ce87e846490eea) — Confirmed in Bitcoin block #981286 at 2026-12-23 07:28:20 UTC (block 00000000000000000001c6302dbea0ebc2c660873691f2fa274e29ba70a11624).
+- OpenTimestamps (.ots): laughlin_charge_anyon_braiding_closed_surfaces_v2.pdf.ots certifies laughlin_charge_anyon_braiding_closed_surfaces_v2.pdf (SHA-256 422a1d0b7cbbc6d8da0706b117ef40dbdc7ec37edbdb9c5af616d7c7191950a0) — Confirmed in Bitcoin block #981286 at 2026-12-23 07:28:20 UTC (block 00000000000000000001c6302dbea0ebc2c660873691f2fa274e29ba70a11624).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
